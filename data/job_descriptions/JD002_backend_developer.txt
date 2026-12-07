@@ -1,0 +1,74 @@
+Backend Developer/Node.js Developer
+Mob Inspire (PVT) Ltd
+https://pk.indeed.com/cmp/Mob-Inspire-(pvt)-Ltd/jobs?jk=2c4e074597df8801&start=0&clearPrefilter=1
+Full job description
+Company Description
+
+Mob Inspire,inc is one of the fastest growing mobile platform development and innovative technology companies in the world. The company leverages unique processes to build and control world class mobile platforms. Through cutting-edge development processes we get bunch of data intelligence and predictive traffic technologies, Mob Inspire helps leading Enterprises, Brands, governments and news startups make it easier to solve big problems in their countries by launching a great platform that can hold big data of consumers and providers. Our vision is simple – to solve big problems, empower people, work on innovations, and rest of the time we spend on planning and enhance commerce.
+
+Job Description
+
+We are looking for competent "Node.js Developer" who must have diverse expertise in backend of business applications and web services using node.js. Candidate must have thorough knowledge of software development best practices, agile methodology, including coding standards, and continuous integration. This is a full-time onsite job. #LI-Onsite
+
+What we want from you:
+•	Expert in database architecture and creating RestFull API, Graph QL, etc using Node.JS.
+•	Design and build core frameworks on Node.JS, shared services, NPM packages, and RESTful /socket APIs.
+•	Expert in developing strong and powerful backend with complex features using MEAN or MERN.
+•	Translates complex requirements into an easy to understand user experience by following the user-centered design process.
+•	Document and follow best design and development practices.
+•	Follow best practices around source control, deployment, and issue tracking.
+•	Deep knowledge of functional programming and object oriented concept with respect to JavaScript.
+•	Evaluate and perform design tradeoffs regarding the architecture and software components.
+•	Must have hands-on experience with EmberJS or ReactJS.
+•	Proficiency in google maps API’s and Sockets.
+•	Experience with source/version control systems such as GIT.
+•	Experience with build management tools such as Bamboo, Maven.
+Functional skills/Knowledge areas
+Back End
+•	Microservices Architecture
+•	Node.js
+•	Express.js
+•	Typescript
+•	Socket.io
+•	Twilio
+•	AWS
+•	Payment gateways
+Database
+•	MongoDB
+DEVOPS
+•	Deployment
+•	Docker
+•	AWS
+•	Gitlab (Repo, CD/CI, Pipeline)
+•	Postman
+Front End
+•	CSS + HTML
+•	Next.js
+•	React.js
+
+Qualifications
+
+•	2-4 years of professional experience as a Node.js/Backend JavaScript Developer.
+•	Excellent oral and written English communication skills, and the ability to interact effectively with team members of varied backgrounds in Pakistan or US office.
+•	BS/MS in computer science/engineering, or relevant engineering discipline/experience preferred.
+•	Eagerness to learn new technologies quickly. Knowledge of object oriented design, design patterns and core java coding principles.
+•	Proven experience as a Back-End Developer with a strong portfolio of web applications.
+•	Experience with automated software testing, real-time system integration, database programming, web technologies, and cloud technologies (AWS preferred).
+•	Working knowledge of JavaScript, Vue.js, Java Redis and AWS.
+•	Experience and comfort working within a dynamic and agile-focused environment.
+
+Additional Information
+
+Benefits we will offer after the successful completion of the probation period.
+•	Leave Encashment.
+•	Inhouse games/activities.
+•	Annual, Casual & Sick Paid Leaves.
+•	Cutting-Edge Technology.
+•	Challenging Projects.
+•	Impactful Work.
+•	Competitive Compensation and Benefits.
+•	Employee Performance-based bonuses.
+•	Medical Reimbursement. (10% of your basic salary each month)
+•	Employee referral bonus. (5% of the candidate's salary package)
+•	Eid/occasional bonuses & gifts.
+•	Collaborative Working Environment.
