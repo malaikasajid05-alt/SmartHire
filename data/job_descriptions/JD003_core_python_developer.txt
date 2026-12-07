@@ -1,0 +1,41 @@
+Core Python Developer
+Company name:
+ZZ-Technologies, islamabad
+Source link:
+
+https://pk.indeed.com/cmp/Zz--technologies,-Islamabad/jobs?jk=c937cae4c1ef9957&start=0&clearPrefilter=1
+Full job description
+Job Description: Core Python Developer
+Company: ZZ Technologies
+Location: Islamabad
+Job Type: Full-Time, Permanent
+Experience Required: 2 to 3 years
+About the Role
+ZZ technologies is looking for a Core Python Developer with strong hands-on experience and solid logic-building skills. You will design, develop and maintain reliable, scalable Python applications and backend systems.
+Key Responsibilities
+•	Write clean, efficient and maintainable Python code
+•	Develop and maintain backend applications and APIs using Flask, Django or similar frameworks
+•	Solve complex problems with strong logic and algorithmic thinking
+•	Integrate databases, third-party services and APIs
+•	Debug, test and optimize existing code for performance
+•	Work with the team on requirements, code reviews and deployment
+•	Write proper documentation for code and features
+Required Skills and Qualifications
+•	Bachelor's degree in Computer Science, Software Engineering or a related field
+•	2 to 3 years of hands-on experience in Python development
+•	Strong command of core Python (OOP, data structures, algorithms, file handling, exception handling)
+•	Excellent logic-building and problem-solving skills
+•	Practical experience with Flask, Django or other Python frameworks
+•	Experience building and consuming REST APIs
+•	Working knowledge of databases (MySQL, PostgreSQL or MongoDB)
+•	Familiarity with Git and version control
+•	Ability to work independently and meet deadlines
+Good to Have
+•	Experience with Linux and basic deployment
+•	Knowledge of Docker
+•	Unit testing (PyTest or unittest)
+•	Basic understanding of multithreading and async programming
+How to Apply
+Interested candidates can send their updated CV to WhatsApp number 03355707047 mentioning "Python Developer" in the subject or message.
+Pay: Rs90,000.00 - Rs150,000.00 per month
+Work Location: In person
