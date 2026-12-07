@@ -1,0 +1,36 @@
+Data analyst:
+COMPANY NAME:
+
+Taraz Technologies Pvt. Ltd.
+Source link:
+https://pk.indeed.com/cmp/Taraz-Technologies-Pvt.-Ltd./jobs?jk=c2ec964c0d0999a5&start=0&clearPrefilter=1&utm_source
+Full job description
+We have years of real data from sales, production, inventory and suppliers across more than 60 countries. We're looking for someone to help us make better decisions with it.
+Taraz Technologies designs and manufactures power electronics. The whole business runs on one ERP, so the data is real and connected.
+What you'll do
+•	Build dashboards that leadership uses every week
+•	Answer practical questions: which products are most profitable, where orders get delayed, which suppliers are reliable
+•	Clean and combine data from our ERP (Odoo), spreadsheets and other systems
+•	Spot problems early and explain them in plain language
+•	Automate reports that are currently built by hand
+What we're looking for
+•	Strong Excel and working knowledge of SQL
+•	Experience with Power BI, Tableau, Looker Studio or Python (pandas)
+•	Able to explain numbers clearly to people who don't work with data
+•	A degree in Statistics, Business, Computer Science, Engineering or a related field. Fresh graduates with a good project portfolio are welcome
+Why Taraz
+•	Founded in 2012 and recognised among Pakistan's most innovative technology startups
+•	A flat team: first names, no "Sir", and problems fixed at the root
+•	USD-pegged compensation
+•	18 days of annual leave that carry over, plus a medical allowance
+•	Growth based on results, not years served
+•	Weekly development time for your own learning goals
+Our hiring process
+•	Online assessment
+•	HR interview
+•	Practical test
+•	Panel interview
+Only shortlisted candidates will be contacted for the next stage.
+Taraz Technologies is an equal opportunity employer. We hire on the basis of skills, potential and values, and we do not discriminate on the basis of gender, religion, ethnicity, age, disability, marital status or background. Every application is considered fairly.
+Pay: Rs90,000.00 - Rs130,000.00 per month
+Work Location: In person
