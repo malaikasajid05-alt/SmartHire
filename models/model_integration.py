@@ -3,7 +3,7 @@ from pathlib import Path
 import pandas as pd
 
 from models.semantic_matching import calculate_similarity
-from models.feature_engineering import create_features
+from models.feature_engineering import create_features, extract_experience_years
 
 
 # Find the main project folder
@@ -88,7 +88,10 @@ def create_combined_features():
 
     # Step 9: Add semantic similarity as a new feature
     X["semantic_similarity"] = semantic_scores
-
+    # Step 9b: Add experience (read from the resume text, not from labels)
+    X["experience_years"] = combined_df["anonymized_text"].apply(
+        extract_experience_years
+    )
     # Step 10: Combine resume IDs, features and target labels
     final_df = pd.concat(
         [
