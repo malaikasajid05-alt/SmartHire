@@ -1,0 +1,4 @@
+Approach,Accuracy,Precision,Recall,F1-score
+Keyword Matching,0.6667,0.7,0.6667,0.65
+Semantic Matching,0.5556,0.4667,0.5556,0.5
+Combined Random Forest,0.5556,0.6111,0.5556,0.5683

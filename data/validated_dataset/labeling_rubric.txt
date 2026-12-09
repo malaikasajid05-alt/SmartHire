@@ -1,0 +1,57 @@
+SMARTHIRE – LABEL VALIDATION RUBRIC
+Version: 1.0
+Dataset: 30 synthetic resumes across three job descriptions
+
+Purpose
+Labels describe the degree of evidence in each resume for the target job. They are
+supervised-learning teaching labels for a prototype, not verified hiring outcomes.
+
+Common decision rules
+STRONG
+- Resume demonstrates the central technical skills for the target role.
+- It includes relevant practical work (employment, projects, APIs, dashboards, etc.).
+- Most core requirements are evidenced. Missing optional/good-to-have skills do not
+  automatically prevent a Strong label.
+
+MODERATE
+- Resume has relevant foundational skills and some practical work.
+- Several important requirements are missing, basic-only, or not demonstrated.
+- Experience may be below the job description's stated range, where applicable.
+
+LOW
+- Resume does not demonstrate the central technical skills/responsibilities for the
+  target role, or its work history is in a substantially different field.
+- A different technical specialty (for example IT support or Java development) is
+  not automatically a match for a Python or Node.js role.
+
+Job-specific core evidence
+JD001 – Data Analyst
+- Excel and SQL; at least one BI/data-analysis tool (Power BI, Tableau, Looker Studio,
+  or Python/Pandas); dashboard/reporting; data cleaning/combining; business analysis.
+- ERP/Odoo and reporting automation strengthen the match, but are not treated as
+  individually mandatory if the resume demonstrates strong analytics work elsewhere.
+- Fresh graduates are permitted by the supplied job description, so years of experience
+  are considered as context rather than an absolute cutoff.
+
+JD002 – Backend / Node.js Developer
+- Node.js backend development; Express or equivalent backend framework; REST APIs
+  (and/or GraphQL); database work (especially MongoDB); practical backend services.
+- TypeScript, sockets, cloud/AWS, Docker, CI/CD, React/Ember, and integrations add
+  strength. The job advertisement mixes core, functional, and preferred technologies,
+  so every listed technology is not treated as mandatory.
+- The stated 2–4 years experience is considered when distinguishing partial from strong
+  evidence; relevant internship/projects can support Moderate, not automatically Strong.
+
+JD003 – Core Python Developer
+- Core Python; OOP; data structures/algorithms; file/exception handling; Flask/Django
+  or similar framework; REST APIs; database programming; Git.
+- The stated 2–3 years experience is considered in the decision.
+- Linux/deployment, Docker, testing, multithreading and async are good-to-have and
+  strengthen a match but are not individually mandatory.
+
+Validation limitations
+- The PDFs are synthetic and the labels are rubric-based judgments from resume text.
+- Resume claims are not independently verified with employers or technical tests.
+- These labels must not be described as real-world ground truth or proven hiring outcomes.
+- Evaluate generalization on a larger, independently labelled dataset before making
+  claims about hiring accuracy.

@@ -6,7 +6,7 @@ from pathlib import Path
 BASE_DIR = Path(__file__).parent
 
 # Input dataset
-INPUT_FILE = BASE_DIR / "data" / "extracted_resumes.csv"
+INPUT_FILE = BASE_DIR / "data" / "ml_ready_dataset.csv"
 
 # Read extracted resumes
 df = pd.read_csv(INPUT_FILE)
@@ -21,7 +21,7 @@ print("\n========== MISSING VALUES ==========")
 print(df.isnull().sum())
 
 # Calculate text length
-df["text_length"] = df["resume_text"].fillna("").str.len()
+df["text_length"] = df["anonymized_text"].fillna("").str.len()
 
 print("\n========== TEXT QUALITY ==========")
 
