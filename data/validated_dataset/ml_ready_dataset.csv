@@ -1,5 +1,5 @@
-﻿resume_id,category,resume_filename,resume_text
-DA_001,Data_Analyst,DA_001.pdf,"Ayesha RahmanData Analyst | BI Reporting
+﻿resume_id,category,job_id,target_job_title,company_reference,resume_filename,anonymized_text,match_label,validated_match_label,original_match_label,matched_skills,missing_skills,relevant_experience,validation_status,validation_note
+DA_001,Data_Analyst,DA,Data Analyst,Taraz Technologies,DA_001.pdf,"Ayesha RahmanData Analyst | BI Reporting
 CAREER SUMMARY
 Data Analyst | BI Reporting offering 4 years of professional experience, with hands-on work in Advanced Excel, SQL, Power
 BI and Python. Also familiar with Data cleaning, Odoo/ERP data and KPI dashboards.
@@ -19,8 +19,8 @@ PROJECTS
 • Sales margin and product profitability review
 LANGUAGES
 English • Urdu
-References available upon request."
-DA_002,Data_Analyst,DA_002.pdf,"Hamza SiddiquiBusiness Intelligence Analyst
+References available upon request.",Strong,Strong,Strong,Advanced Excel; SQL; Power BI; Python; Pandas; Data cleaning; Odoo/ERP data; KPI dashboards,No material core gap identified,4 years,Reviewed against resume text and job requirements; label retained,"Strong: 4 years in data analysis; advanced Excel, SQL, Power BI, Python/Pandas, ERP/Odoo data, weekly dashboards, report automation and business analysis are evidenced."
+DA_002,Data_Analyst,DA,Data Analyst,Taraz Technologies,DA_002.pdf,"Hamza SiddiquiBusiness Intelligence Analyst
 +92 300 000 0000 • hamza.siddiqui@example.com • Islamabad, Pakistan
 About Me
 Results-oriented Business Intelligence Analyst with 3 years of professional experience. Core strengths include Excel PivotTables,
@@ -41,8 +41,8 @@ Academic Qualifications
 COMSATS University
 Computer Science
 Languages Spoken
-English • Urdu"
-DA_003,Data_Analyst,DA_003.pdf,"Mariam Khalid
+English • Urdu",Strong,Strong,Strong,Excel PivotTables; SQL; Power BI; DAX; Python; Pandas; Data modeling; Odoo exports,Tableau/Looker Studio not demonstrated,3 years,Reviewed against resume text and job requirements; label retained,"Strong: 3 years in BI; Excel, SQL, Power BI/DAX, Python/Pandas, Odoo exports, dashboards, data validation and operational KPI reporting are evidenced."
+DA_003,Data_Analyst,DA,Data Analyst,Taraz Technologies,DA_003.pdf,"Mariam Khalid
 Data & Reporting Analyst
 +92 300 000 0000 | mariam.khalid@example.com | Islamabad, Pakistan
 Career Summary
@@ -63,8 +63,8 @@ Economics
 Bahria University
 Languages Spoken
 English • Urdu
-References available upon request."
-DA_004,Data_Analyst,DA_004.pdf,"CORE SKILLS
+References available upon request.",Strong,Strong,Strong,Excel; SQL; Tableau; Python; Pandas; Data quality; ETL basics; Dashboarding,No direct Odoo experience,5 years,Reviewed against resume text and job requirements; label retained,"Strong: 5 years in data/reporting; Excel, SQL, Tableau, Python/Pandas, dashboarding, data quality and reporting automation are evidenced. Odoo is absent, but the main analytics work is strong."
+DA_004,Data_Analyst,DA,Data Analyst,Taraz Technologies,DA_004.pdf,"CORE SKILLS
 •  Excel
 •  SQL
 •  Power BI
@@ -90,8 +90,8 @@ Operations Data Analyst | Taraz Technologies (3 years)
 • Built dashboards for delivery lead times and supplier performance.
 • Merged ERP exports and spreadsheets; resolved duplicate and incomplete records.
 • Used Pandas scripts to refresh weekly reports and flag outliers.
-• Supported inventory and procurement analysis."
-DA_005,Data_Analyst,DA_005.pdf,"Usman TariqJunior Data Analyst
+• Supported inventory and procurement analysis.",Strong,Strong,Strong,Excel; SQL; Power BI; Python; Pandas; Power Query; KPI reporting; ERP exports,Limited Tableau/Looker Studio and Odoo configuration,3 years,Reviewed against resume text and job requirements; label retained,"Strong: 3 years in operations analytics; Excel, SQL, Power BI, Python/Pandas, KPI reporting, ERP exports, dashboard creation and supplier/inventory analysis are evidenced."
+DA_005,Data_Analyst,DA,Data Analyst,Taraz Technologies,DA_005.pdf,"Usman TariqJunior Data Analyst
 +92 300 000 0000   |   usman.tariq@example.com   |   Islamabad, Pakistan
 CAREER OBJECTIVE
 Junior Data Analyst | 1 year of professional experience. Key tools and technologies: Excel, SQL, Power BI
@@ -111,8 +111,8 @@ ACADEMIC QUALIFICATIONS
 Computer Science
 University of Sargodha
 LANGUAGES
-English • Urdu"
-DA_006,Data_Analyst,DA_006.pdf,"Noor FatimaReporting Executive
+English • Urdu",Moderate,Moderate,Moderate,Excel; SQL; Power BI basics; Python basics; Data cleaning; PivotTables,"Limited Python/Pandas, dashboard ownership, ERP and automation",1 year,Reviewed against resume text and job requirements; label retained,"Moderate: 1 year of relevant junior analysis; Excel and SQL are used, with basic Power BI/Python and data cleaning. Dashboard ownership, ERP integration and automation are limited or not evidenced."
+DA_006,Data_Analyst,DA,Data Analyst,Taraz Technologies,DA_006.pdf,"Noor FatimaReporting Executive
 Profile
 Results-oriented Reporting Executive with 2 years of professional
 experience. Core strengths include Advanced Excel, Google Sheets,
@@ -142,8 +142,8 @@ Charts
 Basic SQL
 Languages Spoken
 English
-Urdu"
-DA_007,Data_Analyst,DA_007.pdf,"ZAINAB IQBALBusiness Data Associate
+Urdu",Moderate,Moderate,Moderate,Advanced Excel; Google Sheets; Power BI beginner; Data validation; Charts; Basic SQL,"Working SQL, Python/Pandas, data integration and automation are not evidenced",2 years,Reviewed against resume text and job requirements; label retained,"Moderate: 2 years of relevant reporting work with advanced Excel, spreadsheets, data validation and charts. SQL and Power BI are only basic/beginner; Python, ERP integration and automation are not evidenced."
+DA_007,Data_Analyst,DA,Data Analyst,Taraz Technologies,DA_007.pdf,"ZAINAB IQBALBusiness Data Associate
 PROFILE
 Business Data Associate | 2 years of professional experience. Key tools and technologies: Excel, SQL fundamentals,
 Python fundamentals, Power BI, Sales reporting.
@@ -162,8 +162,8 @@ PROJECT HIGHLIGHTS
 • Customer orders analysis
 • Pandas course exercise
 LANGUAGES SPOKEN
-English • Urdu"
-DA_008,Data_Analyst,DA_008.pdf,"SAAD MALIKIT Support Technician
+English • Urdu",Moderate,Moderate,Moderate,Excel; SQL fundamentals; Python fundamentals; Power BI; Sales reporting; Data validation,"Limited dashboard creation, ERP integration and automation",2 years,Reviewed against resume text and job requirements; label retained,"Moderate: 2 years in business data support; Excel, foundational SQL/Python and Power BI are present, but work mainly uses existing reports rather than building dashboards or automating data workflows."
+DA_008,Data_Analyst,DA,Data Analyst,Taraz Technologies,DA_008.pdf,"SAAD MALIKIT Support Technician
 saad.malik@example.com · +92 300 000 0000 · Islamabad, Pakistan
 PROFILE
 I am a IT Support Technician with 3 years of professional experience. My work focuses on Windows support, Linux
@@ -183,8 +183,8 @@ ACADEMIC BACKGROUND
 Information Technology
 PBTE
 LANGUAGES
-English • Urdu"
-DA_009,Data_Analyst,DA_009.pdf,"Hira JavedGraphic and Social Media Designer
+English • Urdu",Low,Low,Low,Windows support; Linux basics; Hardware troubleshooting; Networking; Ticketing systems,"SQL, Power BI/Tableau, Python/Pandas, data cleaning and business dashboards",3 years,Reviewed against resume text and job requirements; label retained,"Low: IT support and infrastructure experience; no meaningful evidence of SQL analytics, BI dashboard development, Python/Pandas or data analysis responsibilities."
+DA_009,Data_Analyst,DA,Data Analyst,Taraz Technologies,DA_009.pdf,"Hira JavedGraphic and Social Media Designer
 hira.javed@example.com | +92 300 000 0000 | Islamabad, Pakistan
 PROFESSIONAL
 SUMMARY
@@ -201,8 +201,8 @@ BACKGROUND
 Media Studies
 Fatima Jinnah Women University
 KEY PROJECTS • Brand refresh and social templates
-LANGUAGES SPOKEN English • Urdu"
-DA_010,Data_Analyst,DA_010.pdf,"OMAR FAROOQJunior Front-End Developer
+LANGUAGES SPOKEN English • Urdu",Low,Low,Low,Photoshop; Illustrator; Canva; Typography; Branding; Figma,"Excel analysis, SQL, Power BI, Python/Pandas and ERP reporting",2 years,Reviewed against resume text and job requirements; label retained,Low: Graphic and social media design experience; no evidence of the core analytics tools or responsibilities.
+DA_010,Data_Analyst,DA,Data Analyst,Taraz Technologies,DA_010.pdf,"OMAR FAROOQJunior Front-End Developer
 OBJECTIVE
 Junior Front-End Developer with 1 year of professional experience. Skilled in HTML, CSS, JavaScript and React.
 CORE SKILLS
@@ -218,8 +218,8 @@ PROJECTS
 • Portfolio website
 • React task tracker
 LANGUAGES
-English • Urdu"
-ND_001,NodeJS_Backend_Developer,ND_001.pdf,"Daniyal ShahSenior Node.js Backend Engineer
+English • Urdu",Low,Low,Low,HTML; CSS; JavaScript; React; Bootstrap; Git,"SQL analysis, Excel reporting, Power BI, Python/Pandas and ERP data",1 year,Reviewed against resume text and job requirements; label retained,"Low: Front-end development experience; connecting UI forms to REST endpoints does not demonstrate the core Excel, SQL, BI and analytics requirements."
+ND_001,NodeJS_Backend_Developer,ND,Backend Developer / Node.js Developer,Mob Inspire,ND_001.pdf,"Daniyal ShahSenior Node.js Backend Engineer
 Profile Summary
 Dedicated Senior Node.js Backend Engineer with 4 years of professional experience. Core strengths include Node.js, Express.js
 and TypeScript. Also familiar with MongoDB, Socket.io and AWS.
@@ -240,8 +240,8 @@ Academic Background
 NUST
 Computer Science
 Languages Spoken
-English • Urdu"
-ND_002,NodeJS_Backend_Developer,ND_002.pdf,"Iqra NadeemNode.js Developer | API & Cloud
+English • Urdu",Strong,Strong,Strong,Node.js; Express.js; TypeScript; REST APIs; GraphQL; MongoDB; Socket.io; AWS; Docker; GitLab CI/CD; React; Microservices,No material core gap identified,4 years,Reviewed against resume text and job requirements; label retained,"Strong: 4 years in Node.js backend; Node.js, Express, TypeScript, REST/GraphQL, MongoDB, Socket.io, AWS, Docker and GitLab CI/CD plus relevant service development are evidenced."
+ND_002,NodeJS_Backend_Developer,ND,Backend Developer / Node.js Developer,Mob Inspire,ND_002.pdf,"Iqra NadeemNode.js Developer | API & Cloud
 +92 300 000 0000   |   iqra.nadeem@example.com   |   Islamabad, Pakistan
 PROFILE
 Dedicated Node.js Developer | API & Cloud with 3 years of professional experience. Core strengths include
@@ -265,8 +265,8 @@ ACADEMIC BACKGROUND
 Software Engineering
 FAST-NUCES
 LANGUAGES SPOKEN
-English • Urdu"
-ND_003,NodeJS_Backend_Developer,ND_003.pdf,"Farhan QureshiBackend Software Engineer
+English • Urdu",Strong,Strong,Strong,Node.js; Express.js; TypeScript; REST APIs; MongoDB; AWS; Docker; GitLab; Jest; Redis; React,Limited GraphQL and Socket.io depth,3 years,Reviewed against resume text and job requirements; label retained,"Strong: 3 years in Node.js; Express, TypeScript, REST APIs, MongoDB, AWS, Docker, GitLab and testing are evidenced. GraphQL and Socket.io depth are gaps but the core backend match is strong."
+ND_003,NodeJS_Backend_Developer,ND,Backend Developer / Node.js Developer,Mob Inspire,ND_003.pdf,"Farhan QureshiBackend Software Engineer
 Summary
 Backend Software Engineer offering 5 years of professional
 experience, with hands-on work in Node.js, TypeScript, Express, REST
@@ -305,8 +305,8 @@ GitLab CI/CD
 Postman
 Languages Spoken
 English
-Urdu"
-ND_004,NodeJS_Backend_Developer,ND_004.pdf,"SANA RAUFFull Stack Developer – Backend Focus
+Urdu",Strong,Strong,Strong,Node.js; TypeScript; Express; REST APIs; GraphQL; MongoDB; Redis; Socket.io; Docker; AWS; GitLab CI/CD; Postman,Microservices architecture depth could be clearer,5 years,Reviewed against resume text and job requirements; label retained,"Strong: 5 years in backend engineering; Node.js, TypeScript, Express, REST/GraphQL, MongoDB, Redis, Socket.io, Docker, AWS and GitLab CI/CD are evidenced."
+ND_004,NodeJS_Backend_Developer,ND,Backend Developer / Node.js Developer,Mob Inspire,ND_004.pdf,"SANA RAUFFull Stack Developer – Backend Focus
 SUMMARY
 I am a Full Stack Developer – Backend Focus with 3 years of professional experience. My work focuses on
 Node.js, Express.js, TypeScript, REST APIs and MongoDB.
@@ -326,8 +326,8 @@ PROJECTS
 • Team collaboration app
 • Inventory API
 LANGUAGES SPOKEN
-English • Urdu"
-ND_005,NodeJS_Backend_Developer,ND_005.pdf,"Taha Mehmood
+English • Urdu",Strong,Strong,Strong,Node.js; Express.js; TypeScript; REST APIs; MongoDB; React; AWS basics; Docker; Git; Jest; Socket.io,"Limited GraphQL, AWS production and GitLab CI/CD",3 years,Reviewed against resume text and job requirements; label retained,"Strong: 3 years in full-stack/backend-focused work; Node.js, Express, TypeScript, REST APIs, MongoDB, React, Socket.io, Docker and AWS staging work are evidenced. Some advanced cloud/GraphQL gaps remain."
+ND_005,NodeJS_Backend_Developer,ND,Backend Developer / Node.js Developer,Mob Inspire,ND_005.pdf,"Taha Mehmood
 JavaScript Backend Developer
 Email: taha.mehmood@example.com | Phone: +92 300 000 0000 | Location: Islamabad, Pakistan
 Objective
@@ -349,8 +349,8 @@ Projects
 – Issue tracker
 Languages
 English • Urdu
-References available upon request."
-ND_006,NodeJS_Backend_Developer,ND_006.pdf,"Mehwish Aslam mehwish.aslam@example.com +92 300 000 0000
+References available upon request.",Moderate,Moderate,Moderate,JavaScript; Node.js; Express.js; REST APIs; MongoDB; Git; Postman; Jest,"TypeScript, GraphQL, Socket.io, AWS, Docker and CI/CD not demonstrated",2 years,Reviewed against resume text and job requirements; label retained,"Moderate: 2 years of directly relevant JavaScript backend work; Node.js, Express, REST APIs, MongoDB, Git, Postman and Jest are evidenced. TypeScript, GraphQL, real-time integration and cloud/deployment skills are not evidenced."
+ND_006,NodeJS_Backend_Developer,ND,Backend Developer / Node.js Developer,Mob Inspire,ND_006.pdf,"Mehwish Aslam mehwish.aslam@example.com +92 300 000 0000
 Islamabad, Pakistan
 Associate Software Engineer
 CAREER OBJECTIVE
@@ -371,8 +371,8 @@ EDUCATION & QUALIFICATIONS
 Software Engineering, University of Peshawar
 LANGUAGES SPOKEN
 English • Urdu
-References available upon request."
-ND_007,NodeJS_Backend_Developer,ND_007.pdf,"CORE COMPETENCIES
+References available upon request.",Moderate,Moderate,Moderate,JavaScript; Node.js basics; Express basics; React; HTML; CSS; REST integration; Git; MySQL,"Limited TypeScript, MongoDB, GraphQL, AWS, Docker and backend ownership",2 years,Reviewed against resume text and job requirements; label retained,Moderate: 2 years in software engineering with some Node.js/Express route changes and a small API project. Most experience is React/UI maintenance; backend ownership and several core backend technologies are limited.
+ND_007,NodeJS_Backend_Developer,ND,Backend Developer / Node.js Developer,Mob Inspire,ND_007.pdf,"CORE COMPETENCIES
 •  JavaScript
 •  Node.js
 •  Express
@@ -400,8 +400,8 @@ Mob Inspire • Internship
 • Practiced MongoDB CRUD operations with mentor guidance.
 KEY PROJECTS
 • Library CRUD API
-• Student portal"
-ND_008,NodeJS_Backend_Developer,ND_008.pdf,"AREEBA SALEEMData Analyst
+• Student portal",Moderate,Moderate,Moderate,JavaScript; Node.js; Express; REST basics; MongoDB basics; Git; HTML; CSS,"Professional experience, TypeScript, GraphQL, Socket.io, AWS, Docker and CI/CD",Internship,Reviewed against resume text and job requirements; label retained,"Moderate: Relevant Node.js trainee internship and academic API projects with basic Express, REST and MongoDB practice. The 2–4 years professional experience and broader backend stack are not demonstrated."
+ND_008,NodeJS_Backend_Developer,ND,Backend Developer / Node.js Developer,Mob Inspire,ND_008.pdf,"AREEBA SALEEMData Analyst
 Email: areeba.saleem@example.com | Phone: +92 300 000 0000 | Location: Islamabad, Pakistan
 SKILLS & TOOLS
 SQL | Excel | Power BI | Python | Pandas | Data cleaning | Visualization
@@ -421,8 +421,8 @@ Statistics
 University of Karachi
 LANGUAGES SPOKEN
 English • Urdu
-References available upon request."
-ND_009,NodeJS_Backend_Developer,ND_009.pdf,"HASSAN RAZAGraphic Designer
+References available upon request.",Low,Low,Low,SQL; Excel; Power BI; Python; Pandas; Data cleaning; Visualization,"Node.js, Express, TypeScript, REST API development, MongoDB and cloud deployment",2 years,Reviewed against resume text and job requirements; label retained,"Low: Data analytics experience with SQL, Excel, Power BI and Python; no evidence of Node.js backend development or the core JavaScript backend stack."
+ND_009,NodeJS_Backend_Developer,ND,Backend Developer / Node.js Developer,Mob Inspire,ND_009.pdf,"HASSAN RAZAGraphic Designer
 Email: hassan.raza@example.com | Phone: +92 300 000 0000 | Location: Islamabad, Pakistan
 CAREER SUMMARY
 I am a Graphic Designer with 3 years of professional experience. My work focuses on Photoshop, Illustrator,
@@ -439,8 +439,8 @@ Graphic Designer | Mob Inspire (3 years)
 PROJECTS
 • Brand identity kit
 LANGUAGES
-English • Urdu"
-ND_010,NodeJS_Backend_Developer,ND_010.pdf,"Kashif NawazIT Support Specialist
+English • Urdu",Low,Low,Low,Photoshop; Illustrator; CorelDRAW; Canva; Branding; Typography,"Node.js, Express, TypeScript, APIs, databases and cloud deployment",3 years,Reviewed against resume text and job requirements; label retained,"Low: Graphic design experience; no evidence of Node.js, APIs, backend databases or deployment."
+ND_010,NodeJS_Backend_Developer,ND,Backend Developer / Node.js Developer,Mob Inspire,ND_010.pdf,"Kashif NawazIT Support Specialist
 ABOUT ME IT Support Specialist offering 3 years of professional experience, with hands-on work
 in Windows, Linux basics, Networking, Active Directory and Hardware support.
 CAREER HISTORY Mob Inspire — IT Support Specialist
@@ -451,8 +451,8 @@ Duration: 3 years
 CORE SKILLS Windows, Linux basics, Networking, Active Directory, Hardware support, Ticketing
 PROJECT HIGHLIGHTS • IT asset register
 EDUCATION Information Technology, Virtual University
-LANGUAGES English • Urdu"
-PY_001,Core_Python_Developer,PY_001.pdf,"Rida HassanPython Backend Developer
+LANGUAGES English • Urdu",Low,Low,Low,Windows; Linux basics; Networking; Active Directory; Hardware support; Ticketing,"Node.js, Express, TypeScript, REST APIs, MongoDB, AWS, Docker and CI/CD",3 years,Reviewed against resume text and job requirements; label retained,"Low: IT support and networking experience; no evidence of Node.js backend development, API implementation or the required backend stack."
+PY_001,Core_Python_Developer,PY,Core Python Developer,ZZ Technologies,PY_001.pdf,"Rida HassanPython Backend Developer
 CAREER SUMMARY
 Python Backend Developer with 4 years of professional experience. Skilled in Python, OOP, Data structures,
 Algorithms and Django.
@@ -474,8 +474,8 @@ Software Engineering
 FAST-NUCES
 LANGUAGES SPOKEN
 English • Urdu
-References available upon request."
-PY_002,Core_Python_Developer,PY_002.pdf,"Waleed AkhtarPython Software Engineer
+References available upon request.",Strong,Strong,Strong,Python; OOP; Data structures; Algorithms; Django; Flask; REST APIs; PostgreSQL; MySQL; Git; PyTest; Docker; Linux; Asyncio,No material core gap identified,4 years,Reviewed against resume text and job requirements; label retained,"Strong: 4 years of Python backend work; Python, OOP, data structures/algorithms, Django REST services, PostgreSQL, testing, Docker and Linux deployment are evidenced."
+PY_002,Core_Python_Developer,PY,Core Python Developer,ZZ Technologies,PY_002.pdf,"Waleed AkhtarPython Software Engineer
 waleed.akhtar@example.com   |   +92 300 000 0000   |   Islamabad, Pakistan
 SUMMARY
 Dedicated Python Software Engineer with 3 years of professional experience. Core strengths include Python,
@@ -500,8 +500,8 @@ PROJECT HIGHLIGHTS
 • Invoice management service
 • Async web monitor
 LANGUAGES SPOKEN
-English • Urdu"
-PY_003,Core_Python_Developer,PY_003.pdf,"Mahnoor Ali mahnoor.ali@example.com +92 300 000 0000
+English • Urdu",Strong,Strong,Strong,Python; OOP; Data structures; Django; Flask; REST APIs; MySQL; MongoDB; Git; unittest; Linux; Docker; Async programming,Limited advanced algorithmic evidence,3 years,Reviewed against resume text and job requirements; label retained,"Strong: 3 years of Python software engineering; Python, OOP, data structures, Flask/Django, REST, databases, unit testing, Docker and Linux deployment are evidenced. Advanced algorithmic depth is less explicit."
+PY_003,Core_Python_Developer,PY,Core Python Developer,ZZ Technologies,PY_003.pdf,"Mahnoor Ali mahnoor.ali@example.com +92 300 000 0000
 Islamabad, Pakistan
 Python Backend Engineer
 SUMMARY
@@ -525,8 +525,8 @@ PROJECTS
 • Batch processing worker
 LANGUAGES
 English • Urdu
-References available upon request."
-PY_004,Core_Python_Developer,PY_004.pdf,"ZUBAIR KHANPython Developer | APIs & Automation
+References available upon request.",Strong,Strong,Strong,Python; OOP; Algorithms; Django; REST APIs; PostgreSQL; Redis; Git; PyTest; Docker; Linux; Multithreading; Celery,Limited Flask exposure,5 years,Reviewed against resume text and job requirements; label retained,"Strong: 5 years of Python backend engineering; Python, OOP, algorithms, Django REST, PostgreSQL, PyTest, Docker/Linux and multithreading are evidenced."
+PY_004,Core_Python_Developer,PY,Core Python Developer,ZZ Technologies,PY_004.pdf,"ZUBAIR KHANPython Developer | APIs & Automation
 PROFESSIONAL SUMMARY
 Dedicated Python Developer | APIs & Automation with 3 years of professional experience. Core strengths include
 Core Python, OOP, Data structures, Flask and Django basics.
@@ -549,8 +549,8 @@ SELECTED PROJECTS
 • Task workflow API
 • File validation tool
 LANGUAGES SPOKEN
-English • Urdu"
-PY_005,Core_Python_Developer,PY_005.pdf,"Ammar SheikhJunior Python Developer
+English • Urdu",Strong,Strong,Strong,Core Python; OOP; Data structures; Flask; Django basics; REST APIs; PostgreSQL; Git; PyTest; Linux; Docker basics,Limited Django and multithreading/async experience,3 years,Reviewed against resume text and job requirements; label retained,"Strong: 3 years of Python development; core Python, OOP, data structures, Flask APIs, PostgreSQL, Git and PyTest are evidenced. Some optional concurrency/deployment depth is missing but not essential."
+PY_005,Core_Python_Developer,PY,Core Python Developer,ZZ Technologies,PY_005.pdf,"Ammar SheikhJunior Python Developer
 +92 300 000 0000 • ammar.sheikh@example.com • Islamabad, Pakistan
 Objective
 Junior Python Developer with 18 months of professional experience. Skilled in Python, OOP, Flask and
@@ -571,8 +571,8 @@ Education
 University of Central Punjab
 Computer Science
 Languages Spoken
-English • Urdu"
-PY_006,Core_Python_Developer,PY_006.pdf,"Eman YousafPython Automation Associate
+English • Urdu",Moderate,Moderate,Moderate,Python; OOP; Flask; REST APIs; MySQL; Git; File handling; Exception handling; unittest basics,"Experience below 2–3 years; limited Django, algorithms, PyTest, Docker and Linux deployment",18 months,Reviewed against resume text and job requirements; label retained,"Moderate: 18 months of relevant junior Python work; Python, OOP, Flask, REST, MySQL, Git, file and exception handling are evidenced. Experience is below the stated 2–3 years and broader algorithmic/testing/deployment evidence is limited."
+PY_006,Core_Python_Developer,PY,Core Python Developer,ZZ Technologies,PY_006.pdf,"Eman YousafPython Automation Associate
 Profile Summary
 I am a Python Automation Associate with 2 years of professional
 experience. My work focuses on Python, File handling and Exception
@@ -604,8 +604,8 @@ Flask basics
 Linux basics
 Languages Spoken
 English
-Urdu"
-PY_007,Core_Python_Developer,PY_007.pdf,"Haris MahmoodPython Application Developer
+Urdu",Moderate,Moderate,Moderate,Python; File handling; Exception handling; Pandas; SQL; Git; Flask basics; Linux basics,"Limited production API development, Django, OOP depth, testing and algorithms",2 years,Reviewed against resume text and job requirements; label retained,"Moderate: 2 years of Python automation work; Python scripting, file/exception handling, MySQL querying, Git and basic Flask/Linux are evidenced. OOP, algorithms and production REST API development are not demonstrated."
+PY_007,Core_Python_Developer,PY,Core Python Developer,ZZ Technologies,PY_007.pdf,"Haris MahmoodPython Application Developer
 PROFILE SUMMARY I am a Python Application Developer with 2 years of professional experience. My work
 focuses on Python, OOP basics and Flask. Also familiar with Git, JSON and Debugging.
 CORE SKILLS Python, OOP basics, Flask, SQLite, REST APIs, Git, JSON, Debugging
@@ -617,8 +617,8 @@ ZZ Technologies
 PROJECT HIGHLIGHTS • Leave request API
 • JSON data importer
 EDUCATION Computer Science, University of Lahore
-LANGUAGES English • Urdu"
-PY_008,Core_Python_Developer,PY_008.pdf,"MAHA RIAZJava Developer
+LANGUAGES English • Urdu",Moderate,Moderate,Moderate,Python; OOP basics; Flask; SQLite; REST APIs; Git; JSON; Debugging,"Limited algorithms, production database experience, automated testing, Docker and async programming",2 years,Reviewed against resume text and job requirements; label retained,"Moderate: 2 years of Python application work; Python, basic OOP, Flask, SQLite, REST endpoints, Git and debugging are evidenced. Algorithms, automated testing and broader deployment/concurrency skills are not demonstrated."
+PY_008,Core_Python_Developer,PY,Core Python Developer,ZZ Technologies,PY_008.pdf,"MAHA RIAZJava Developer
 Email: maha.riaz@example.com | Phone: +92 300 000 0000 | Location: Islamabad, Pakistan
 TECHNICAL SKILLS
 Java | Spring Boot | Hibernate | MySQL | JUnit | Maven | Git
@@ -635,8 +635,8 @@ PROJECTS
 ACADEMIC BACKGROUND
 Software Engineering, Air University
 LANGUAGES SPOKEN
-English • Urdu"
-PY_009,Core_Python_Developer,PY_009.pdf,"GET IN TOUCH
+English • Urdu",Low,Low,Low,Java; Spring Boot; Hibernate; MySQL; JUnit; Maven; Git,"Core Python, Flask/Django, Python APIs, Python testing and Python deployment",3 years,Reviewed against resume text and job requirements; label retained,"Low: Java/Spring Boot development experience is relevant software engineering, but the resume does not demonstrate Core Python, Python frameworks or Python API development."
+PY_009,Core_Python_Developer,PY,Core Python Developer,ZZ Technologies,PY_009.pdf,"GET IN TOUCH
 Email: fahad.ilyas@example.com
 Phone: +92 300 000 0000
 Location: Islamabad, Pakistan
@@ -663,8 +663,8 @@ ZZ Technologies — Network Administrator
 Duration: 4 years
 • Maintained office network infrastructure and user access.
 • Monitored connectivity and resolved network incidents.
-• Documented server and network changes."
-PY_010,Core_Python_Developer,PY_010.pdf,"Sadia Noor
+• Documented server and network changes.",Low,Low,Low,Networking; Cisco; Windows Server; Linux administration; Firewall configuration; Monitoring,"Python programming, OOP, algorithms, frameworks, APIs and database programming",4 years,Reviewed against resume text and job requirements; label retained,"Low: Network administration and infrastructure experience; no evidence of Python programming, Python frameworks, APIs or database application development."
+PY_010,Core_Python_Developer,PY,Core Python Developer,ZZ Technologies,PY_010.pdf,"Sadia Noor
 Digital Marketing Executive
 CAREER SUMMARY
 Digital Marketing Executive with 3 years of professional experience. Skilled in SEO, Google Analytics and Content
@@ -687,4 +687,4 @@ TECHNICAL SKILLS
 ACADEMIC QUALIFICATIONS
 Business Administration, Punjab University
 LANGUAGES SPOKEN
-English • Urdu"
+English • Urdu",Low,Low,Low,SEO; Google Analytics; Content planning; Social media; Email campaigns; Canva,"Core Python, OOP, algorithms, Flask/Django, APIs, databases, Git and testing",3 years,Reviewed against resume text and job requirements; label retained,Low: Digital marketing experience; no evidence of the core Python development requirements.

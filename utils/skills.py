@@ -117,7 +117,6 @@ if __name__ == "__main__":
     Looking for a Python developer with skills in
     Machine Learning, SQL, TensorFlow and Pandas.
     """
-
     resume = """
     Experienced Python developer with knowledge of
     Machine Learning, SQL and Pandas.

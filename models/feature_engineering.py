@@ -1,6 +1,17 @@
 
 import pandas as pd
+import re
 
+def extract_experience_years(text):
+    """Read years of experience from resume text (e.g. '4 years', '18 months').
+    Returns 0 when none is stated (e.g. an internship)."""
+    years = re.findall(r'(\d+(?:\.\d+)?)\s*\+?\s*(?:years?|yrs?)\b', text, re.I)
+    if years:
+        return max(float(y) for y in years)
+    months = re.findall(r'(\d+)\s*months?', text, re.I)
+    if months:
+        return max(int(m) for m in months) / 12
+    return 0.0
 
 def count_keywords(keyword_string):
     """
