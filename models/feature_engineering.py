@@ -4,7 +4,7 @@ import pandas as pd
 
 def count_keywords(keyword_string):
     """
-    Count how many keywords are present in a comma-separated string.
+    Count how many requirements are present.
     """
 
     if pd.isna(keyword_string) or str(keyword_string).strip() == "":
@@ -16,20 +16,20 @@ def count_keywords(keyword_string):
 def create_features(df):
     """
     Convert keyword matching results into numerical features.
+    Works for both training and new candidate predictions.
     """
 
-    # Create a new DataFrame for machine learning features
-    features = pd.DataFrame()
+    features = pd.DataFrame(index=df.index)
 
     # Feature 1: Required keyword match ratio
     features["keyword_match_ratio"] = df["keyword_match_ratio"]
 
-    # Feature 2: Number of matched required keywords
+    # Feature 2: Number of matched requirements
     features["matched_keyword_count"] = df["matched_keywords"].apply(
         count_keywords
     )
 
-    # Feature 3: Number of missing required keywords
+    # Feature 3: Number of missing requirements
     features["missing_keyword_count"] = df["missing_keywords"].apply(
         count_keywords
     )
@@ -37,8 +37,10 @@ def create_features(df):
     # Feature 4: Optional keyword match ratio
     features["optional_match_ratio"] = df["optional_match_ratio"].fillna(0)
 
-    # Feature 5: Whether optional requirements apply to this job
-    features["optional_applicable"] = df["optional_match_ratio"].notna().astype(int)
+    # Feature 5: Whether optional requirements apply
+    features["optional_applicable"] = (
+        df["optional_match_ratio"].notna().astype(int)
+    )
 
     # Feature 6: Job category
     job_features = pd.get_dummies(
@@ -47,13 +49,27 @@ def create_features(df):
         dtype=int
     )
 
-    # Combine all numerical features
+    # Always create all three job columns
+    job_columns = [
+        "job_JD001",
+        "job_JD002",
+        "job_JD003"
+    ]
+
+    job_features = job_features.reindex(
+        columns=job_columns,
+        fill_value=0
+    )
+
     features = pd.concat(
         [features, job_features],
         axis=1
     )
 
-    # Target variable: existing resume labels
-    labels = df["match_label"]
+    # Get labels only when they exist
+    if "match_label" in df.columns:
+        labels = df["match_label"]
+    else:
+        labels = None
 
     return features, labels
