@@ -1,4 +1,3 @@
-
 from preprocessing.pdf_extractor import extract_text_from_pdf
 
 pdf_path = "data/Resumes/Core_Python_Developer/PY_001.pdf"
