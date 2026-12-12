@@ -17,7 +17,10 @@ import streamlit as st
 
 from preprocessing.pdf_extractor import extract_text_from_pdf
 from utils.skills import extract_skills
-
+from utils.prediction_service import (
+    predict_single_resume,
+    predict_custom_single_resume
+)
 st.set_page_config(page_title="SmartHire", page_icon="💼", layout="wide")
 
 # ------------------------------------------------------------------
@@ -27,11 +30,31 @@ PLUM, MINT, PALE, MUTED, TRACK = "#5c1640", "#bde3d2", "#F4FAF7", "#6B4A5E", "#D
 BASE_DIR = Path(__file__).resolve().parent
 
 # The three jobs the model was trained on: name -> (job id, description file)
+# Jobs supported by the trained Random Forest model
 JOBS = {
     "Data Analyst": ("JD001", "JD001_data_analyst.txt"),
     "Node.js Backend Developer": ("JD002", "JD002_backend_developer.txt"),
     "Core Python Developer": ("JD003", "JD003_core_python_developer.txt"),
 }
+
+# Additional IT job categories
+# These use the custom rule-based matching pipeline.
+ADDITIONAL_JOB_OPTIONS = [
+    "Java Developer",
+    "Python Developer",
+    "Frontend Developer",
+    "Full Stack Developer",
+    "Mobile App Developer",
+    "AI/ML Engineer",
+    "Data Scientist",
+    "DevOps Engineer",
+    "Cloud Engineer",
+    "Cybersecurity Engineer",
+    "QA / Software Tester",
+    "Database Administrator",
+    "Network Engineer",
+    "IT Support Engineer",
+]
 
 # ------------------------------------------------------------------
 # 2. LOOK AND FEEL (plain CSS that restyles Streamlit)
@@ -160,36 +183,108 @@ def evidence_lines(text, matched_skills, limit=3):
     return found
 
 
+
 def run_ranking(job_name, jd_text, readable):
     """Score every readable resume and store the ranked table."""
-    predict_single_resume, bundle = load_engine()
-    job_id = JOBS[job_name][0]
+
+    # Every job, built-in or pasted, goes through the same rule-based scoring so
+    # rankings are produced the same way for any job description.
+    is_custom = True
+
     rows, texts, skipped = [], {}, []
+
+    # Load the appropriate prediction function
+    if is_custom:
+        from utils.prediction_service import predict_custom_single_resume
+        predictor = predict_custom_single_resume
+        bundle = None
+    else:
+        from utils.prediction_service import predict_single_resume
+        from models.random_forest import load_model
+
+        predictor = predict_single_resume
+        bundle = load_model()
+        job_id = JOBS[job_name][0]
+
     progress = st.progress(0.0, text="Starting...")
-    for i, (rid, text) in enumerate(readable, start=1):
+
+    for i, (rid, resume_text) in enumerate(readable, start=1):
         try:
-            result = predict_single_resume(text, job_id, jd_text, bundle)
+            if is_custom:
+                result = predictor(resume_text, jd_text)
+
+                # Prepare common display fields
+                result["matched_skills"] = result["matched_technical_skills"]
+                result["missing_skills"] = result["missing_technical_skills"]
+                result["skill_match_percentage"] = result["score_breakdown"]["technical_skills"]
+                result["keyword_match_percentage"] = result["score_breakdown"]["technical_skills"]
+                result["semantic_similarity_percentage"] = result["score_breakdown"]["semantic_similarity"]
+
+            else:
+                result = predictor(
+                    resume_text,
+                    job_id,
+                    jd_text,
+                    bundle
+                )
+
             result["resume_id"] = rid
+
             rows.append(result)
-            texts[rid] = text
+            texts[rid] = resume_text
+
         except Exception as error:
             skipped.append(f"{rid}: {error}")
-        progress.progress(i / len(readable), text=f"Analysed {i} of {len(readable)}: {rid}")
+
+        progress.progress(
+            i / len(readable),
+            text=f"Analysed {i} of {len(readable)}: {rid}"
+        )
+
     progress.empty()
+
     if rows:
-        df = pd.DataFrame(rows).sort_values(
-            ["strong_probability", "keyword_match_percentage"], ascending=False
-        ).reset_index(drop=True)
+        df = pd.DataFrame(rows)
+
+        if is_custom:
+            df = df.sort_values(
+                by="custom_score",
+                ascending=False
+            )
+        else:
+            df = df.sort_values(
+                ["strong_probability", "keyword_match_percentage"],
+                ascending=False
+            )
+
+        df = df.reset_index(drop=True)
     else:
         df = None
-    st.session_state.update(results=df, texts=texts, skipped=skipped, job_name=job_name, shortlist=[])
+
+    st.session_state.update(
+        results=df,
+        texts=texts,
+        skipped=skipped,
+        job_name=job_name,
+        is_custom=is_custom,
+        shortlist=[]
+    )
+
 
 
 # ------------------------------------------------------------------
 # 5. MEMORY (session_state) AND BUTTON ACTIONS
 # ------------------------------------------------------------------
-defaults = {"page": "upload", "results": None, "texts": {}, "skipped": [],
-            "job_name": None, "shortlist": [], "selected": None}
+defaults = {
+    "page": "upload",
+    "results": None,
+    "texts": {},
+    "skipped": [],
+    "job_name": None,
+    "shortlist": [],
+    "selected": None,
+    "is_custom": False
+}
 for key, value in defaults.items():
     st.session_state.setdefault(key, value)
 
@@ -235,160 +330,600 @@ with st.sidebar:
 # ------------------------------------------------------------------
 # 7. SCREEN 1 - NEW SCREENING
 # ------------------------------------------------------------------
+
 def screen_upload():
     st.title("Screen resumes in 3 simple steps")
-    st.markdown('<p class="muted">Give SmartHire one job and many resumes. It ranks the best fits and shows why.</p>',
-                unsafe_allow_html=True)
+    st.markdown(
+        '<p class="muted">Give SmartHire one job and many resumes. '
+        'It ranks the best fits and shows why.</p>',
+        unsafe_allow_html=True
+    )
+
     stepper(2)
 
     left, right = st.columns(2, gap="large")
 
+    # LEFT CARD: JOB DESCRIPTION
     with left, st.container(border=True):
         st.subheader("1 · Job description")
-        job_name = st.selectbox("Which job are you hiring for?", list(JOBS))
-        default_text = (BASE_DIR / "data" / "job_descriptions" / JOBS[job_name][1]).read_text(encoding="utf-8")
-        jd_text = st.text_area("Job description (you can edit it)", value=default_text,
-                               height=250, key=f"jd_{job_name}")
-        skills = extract_skills(jd_text)
-        st.markdown(("Skills found: " + chips(skills, "ok", limit=8)) if skills
-                    else '<span class="muted">No known skills found in this text.</span>',
-                    unsafe_allow_html=True)
 
+        job_options = (
+            list(JOBS.keys())
+            + ADDITIONAL_JOB_OPTIONS
+            + ["Custom IT Job Description"]
+        )
+
+        job_name = st.selectbox(
+            "Which job are you hiring for?",
+            job_options
+        )
+
+        # Original three jobs use their saved descriptions.
+        if job_name in JOBS:
+            default_text = (
+                BASE_DIR
+                / "data"
+                / "job_descriptions"
+                / JOBS[job_name][1]
+            ).read_text(encoding="utf-8")
+
+            jd_text = st.text_area(
+                "Job description (you can edit it)",
+                value=default_text,
+                height=250,
+                key=f"jd_{job_name}"
+            )
+
+        # Additional categories and Custom IT use pasted descriptions.
+        else:
+            if job_name == "Custom IT Job Description":
+                description_label = "Paste your IT job description here"
+                placeholder_text = (
+                    "Paste the complete IT job description here..."
+                )
+            else:
+                description_label = (
+                    f"Paste the job description for {job_name}"
+                )
+                placeholder_text = (
+                    f"Paste the complete {job_name} job description here..."
+                )
+
+            jd_text = st.text_area(
+                description_label,
+                height=250,
+                placeholder=placeholder_text,
+                key=f"jd_custom_{job_name}"
+            )
+
+        skills = extract_skills(jd_text)
+
+        st.markdown(
+            ("Skills found: " + chips(skills, "ok", limit=8))
+            if skills
+            else '<span class="muted">No known skills found in this text.</span>',
+            unsafe_allow_html=True
+        )
+
+    # RIGHT CARD: RESUME UPLOAD
     readable, unreadable = [], []
+
     with right, st.container(border=True):
         st.subheader("2 · Resumes (PDF)")
-        st.markdown(UPLOAD_ILLUSTRATION, unsafe_allow_html=True)
-        files = st.file_uploader("Drag and drop text-based PDF resumes", type="pdf",
-                                 accept_multiple_files=True)
+
+        st.markdown(
+            UPLOAD_ILLUSTRATION,
+            unsafe_allow_html=True
+        )
+
+        files = st.file_uploader(
+            "Drag and drop text-based PDF resumes",
+            type="pdf",
+            accept_multiple_files=True
+        )
+
         used = set()
+
         for f in files:
             rid = Path(f.name).stem
+
             while rid in used:
                 rid += "_2"
+
             used.add(rid)
+
             text = read_pdf_text(f.getvalue())
+
             if text.strip():
                 readable.append((rid, text))
             else:
                 unreadable.append(rid)
-        st.markdown("".join(chip(f"✓ {rid} readable", "ok") for rid, _ in readable)
-                    + "".join(chip(f"✕ {rid} cannot be read (scan?)", "no") for rid in unreadable),
-                    unsafe_allow_html=True)
 
+        st.markdown(
+            "".join(
+                chip(f"✓ {rid} readable", "ok")
+                for rid, _ in readable
+            )
+            + "".join(
+                chip(f"✕ {rid} cannot be read (scan?)", "no")
+                for rid in unreadable
+            ),
+            unsafe_allow_html=True
+        )
+
+    # RANKING BUTTON
     ready = bool(readable) and bool(jd_text.strip())
-    if st.button(f"Rank {len(readable)} candidates  →", type="primary", disabled=not ready):
+
+    if st.button(
+        f"Rank {len(readable)} candidates  →",
+        type="primary",
+        disabled=not ready
+    ):
         run_ranking(job_name, jd_text, readable)
-        st.session_state.skipped += [f"{rid}: could not be read" for rid in unreadable]
+
+        st.session_state.skipped += [
+            f"{rid}: could not be read"
+            for rid in unreadable
+        ]
+
         go("results")
         st.rerun()
-    st.markdown('<p class="muted">Unreadable files are skipped and listed on the results page.</p>',
-                unsafe_allow_html=True)
+
+    st.markdown(
+        '<p class="muted">Unreadable files are skipped and listed '
+        'on the results page.</p>',
+        unsafe_allow_html=True
+    )
 
 
-# ------------------------------------------------------------------
-# 8. SCREEN 2 - RANKED RESULTS
-# ------------------------------------------------------------------
 def screen_results():
     df = st.session_state.results
+    is_custom = st.session_state.get("is_custom", False)
+
     if df is None:
         st.title("Ranked results")
         st.info("No results yet. Start a new screening first.")
-        st.button("Start a new screening", type="primary", on_click=go, args=("upload",))
+        st.button(
+            "Start a new screening",
+            type="primary",
+            on_click=go,
+            args=("upload",)
+        )
         return
 
     st.title(f"Best fits for {st.session_state.job_name}")
-    st.markdown(f'<p class="muted">{len(df)} resumes ranked. Open a candidate to see the evidence, then shortlist.</p>',
-                unsafe_allow_html=True)
-    stepper(3)
-    st.markdown('<span class="muted">Prediction key: </span>' + label_chip("Strong") + label_chip("Moderate")
-                + label_chip("Low") + '<span class="muted"> · ring = how likely this is a Strong fit</span>',
-                unsafe_allow_html=True)
 
+    st.markdown(
+        f'<p class="muted">{len(df)} resumes ranked. '
+        'Open a candidate to see the evidence, then shortlist.</p>',
+        unsafe_allow_html=True
+    )
+
+    stepper(3)
+
+    # Same prediction key for predefined and custom jobs
+    st.markdown(
+        '<span class="muted">Prediction key: </span>'
+        + label_chip("Strong")
+        + label_chip("Moderate")
+        + label_chip("Low")
+        + '<span class="muted"> · ring = overall match</span>',
+        unsafe_allow_html=True
+    )
+
+    # Candidate cards
     for rank, row in enumerate(df.to_dict("records"), start=1):
         rid = row["resume_id"]
+
+        if is_custom:
+            score = round(row["custom_score"])
+
+            # The label is decided in prediction_service (score + core-skill checks)
+            predicted_label = row["predicted_label"]
+
+        else:
+            score = round(row["strong_probability"])
+            predicted_label = row["predicted_label"]
+
         with st.container(border=True):
-            c_rank, c_ring, c_id, c_skills, c_btn = st.columns([0.4, 1, 1.6, 5, 1.7], vertical_alignment="center")
+
+            c_rank, c_ring, c_id, c_skills, c_btn = st.columns(
+                [0.4, 1, 1.6, 5, 1.7],
+                vertical_alignment="center"
+            )
+
+            # Ranking number
             c_rank.markdown(f"### {rank}")
-            c_ring.markdown(ring(round(row["strong_probability"])), unsafe_allow_html=True)
-            c_id.markdown(f"**{html.escape(rid)}**<br>{label_chip(row['predicted_label'])}", unsafe_allow_html=True)
-            missing = chips(row["missing_skills"], "no") or '<span class="muted">Nothing important</span>'
-            has = chips(row["matched_skills"], "ok") or '<span class="muted">None found</span>'
-            c_skills.markdown(f'<span class="muted">Has</span> {has}<br><span class="muted">Missing</span> {missing}',
-                              unsafe_allow_html=True)
+
+            # Overall matching ring
+            c_ring.markdown(
+                ring(score),
+                unsafe_allow_html=True
+            )
+
+            # Resume ID and prediction label
+            c_id.markdown(
+                f"**{html.escape(rid)}**<br>"
+                f"{label_chip(predicted_label)}",
+                unsafe_allow_html=True
+            )
+
+            # Matched and missing skills
+            matched = row.get("matched_skills", []) or []
+            missing = row.get("missing_skills", []) or []
+
+            has = chips(matched, "ok")
+            missing_chips = chips(missing, "no")
+
+            pref_missing = row.get("preferred_missing_skills", []) or []
+            pref_line = (
+                f'<br><span class="muted">Nice to have</span> '
+                f'{chips(pref_missing, "no")}'
+                if pref_missing else ""
+            )
+
+            c_skills.markdown(
+                f'<span class="muted">Has</span> '
+                f'{has or "None found"}<br>'
+                f'<span class="muted">Missing</span> '
+                f'{missing_chips or "Nothing important"}'
+                f'{pref_line}',
+                unsafe_allow_html=True
+            )
+
+            if row.get("limited_skills"):
+                c_skills.caption(
+                    "Basic / learning level only: "
+                    + ", ".join(row["limited_skills"])
+                )
+
+            for note in row.get("label_notes", []) or []:
+                c_skills.caption(f"⚠ {note}")
+
+            # Shortlist button
             with c_btn:
-                st.button("View details", key=f"view_{rid}", use_container_width=True,
-                          on_click=open_detail, args=(rid,))
                 shortlist_button(rid, f"short_{rid}")
 
+                # Separate way to open candidate evidence
+                st.button(
+                    "View details",
+                    key=f"view_{rid}",
+                    use_container_width=True,
+                    on_click=open_detail,
+                    args=(rid,)
+                )
+
+    # Show skipped resumes
     for message in st.session_state.skipped:
         st.warning(f"Skipped - {message}")
-    export = df[["resume_id", "predicted_label", "strong_probability", "keyword_match_percentage",
-                 "semantic_similarity_percentage", "skill_match_percentage"]]
-    st.download_button("Download ranking (CSV)", export.to_csv(index=False).encode("utf-8"),
-                       "smarthire_ranking.csv", "text/csv")
 
+    # CSV export
+    if is_custom:
+        export = df[
+            [
+                "resume_id",
+                "predicted_label",
+                "custom_score",
+                "experience_status",
+                "education_status",
+                "matched_technical_skills",
+                "missing_technical_skills"
+            ]
+        ]
+    else:
+        export = df[
+            [
+                "resume_id",
+                "predicted_label",
+                "strong_probability",
+                "keyword_match_percentage",
+                "semantic_similarity_percentage",
+                "skill_match_percentage"
+            ]
+        ]
+
+    st.download_button(
+        "Download ranking (CSV)",
+        export.to_csv(index=False).encode("utf-8"),
+        "smarthire_ranking.csv",
+        "text/csv"
+    )
 
 # ------------------------------------------------------------------
 # 9. SCREEN 3 - CANDIDATE DETAIL
 # ------------------------------------------------------------------
+
 def screen_detail():
     df = st.session_state.results
     rid = st.session_state.selected
+    is_custom = st.session_state.get("is_custom", False)
+
     if df is None or rid not in set(df["resume_id"]):
         go("results")
         st.rerun()
+
     row = df[df["resume_id"] == rid].iloc[0].to_dict()
 
     st.button("← Back to ranking", on_click=go, args=("results",))
-    st.markdown(f"## {html.escape(rid)} &nbsp; {label_chip(row['predicted_label'])}", unsafe_allow_html=True)
-    st.markdown('<p class="muted">Why? See the three scores and the resume evidence.</p>', unsafe_allow_html=True)
+
+    if is_custom:
+        st.markdown(
+            f"## {html.escape(rid)} &nbsp; "
+            f"{label_chip(row['predicted_label'])} &nbsp; "
+            f"**{row['custom_score']:.2f}% match**",
+            unsafe_allow_html=True
+        )
+        for note in row.get("label_notes", []) or []:
+            st.warning(note)
+        for wanted, found in (row.get("equivalent_matches") or {}).items():
+            st.caption(f"✓ {found} counted as a similar tool for: {wanted}")
+        st.markdown(
+            '<p class="muted">Custom IT job matching results and qualifications.</p>',
+            unsafe_allow_html=True
+        )
+    else:
+        st.markdown(
+            f"## {html.escape(rid)} &nbsp; "
+            f"{label_chip(row['predicted_label'])}",
+            unsafe_allow_html=True
+        )
+        st.markdown(
+            '<p class="muted">Why? See the three scores and the resume evidence.</p>',
+            unsafe_allow_html=True
+        )
 
     left, right = st.columns([1, 2.4], gap="large")
+
     with left, st.container(border=True):
-        st.markdown(f'<div style="text-align:center">{ring(round(row["strong_probability"]), 150)}'
-                    f'<br><b>Match score</b><br><span class="muted">How likely the model thinks this is a Strong fit</span></div>',
-                    unsafe_allow_html=True)
+        if is_custom:
+            st.markdown(
+                f'<div style="text-align:center">'
+                f'{ring(round(row["custom_score"]), 150)}'
+                f'<br><b>Custom matching score</b>'
+                f'<br><span class="muted">Skill and semantic matching</span>'
+                f'</div>',
+                unsafe_allow_html=True
+            )
+        else:
+            st.markdown(
+                f'<div style="text-align:center">'
+                f'{ring(round(row["strong_probability"]), 150)}'
+                f'<br><b>Match score</b>'
+                f'<br><span class="muted">How likely the model thinks this is a Strong fit</span>'
+                f'</div>',
+                unsafe_allow_html=True
+            )
+
     with right:
         with st.container(border=True):
-            st.markdown(bar("Meaning (AI)", row["semantic_similarity_percentage"])
-                        + bar("Keywords", row["keyword_match_percentage"])
-                        + bar("Skills", row["skill_match_percentage"]), unsafe_allow_html=True)
+            if is_custom:
+                breakdown = row["score_breakdown"]
+
+                st.markdown(
+                    bar("Technical skills", breakdown["technical_skills"])
+                    + bar("Soft skills", breakdown["soft_skills"])
+                    + bar("Semantic similarity", breakdown["semantic_similarity"]),
+                    unsafe_allow_html=True
+                )
+            else:
+                st.markdown(
+                    bar("Meaning (AI)", row["semantic_similarity_percentage"])
+                    + bar("Keywords", row["keyword_match_percentage"])
+                    + bar("Skills", row["skill_match_percentage"]),
+                    unsafe_allow_html=True
+                )
+
+
+        if is_custom:
+            with st.container(border=True):
+                st.markdown("### Qualification Evaluation")
+
+                exp = row.get("experience_evaluation") or {}
+                edu = row.get("education_evaluation") or {}
+
+                # Experience information
+                st.markdown("**Experience**")
+
+                if exp.get("resume_years") is not None:
+                    st.write(
+                        f"Experience found in resume: "
+                        f"{exp['resume_years']} years"
+                    )
+                else:
+                    st.write(
+                        "Experience duration: Not explicitly mentioned in resume"
+                    )
+
+                if exp.get("required_minimum_years") is not None:
+                    st.write(
+                        f"Minimum experience required: "
+                        f"{exp['required_minimum_years']} years"
+                    )
+                else:
+                    st.write(
+                        "Minimum experience required: Not specified in job description"
+                    )
+
+                st.caption(
+                    f"Requirement status: {row['experience_status']}"
+                )
+
+                st.divider()
+
+                # Education information
+                st.markdown("**Education**")
+
+                degrees = edu.get("resume_degrees", [])
+                fields = edu.get("resume_fields", [])
+
+                if degrees:
+                    st.write("Education level:", ", ".join(degrees))
+                else:
+                    st.write("Education level: Not detected")
+
+                if fields:
+                    st.write("Fields of study:", ", ".join(fields))
+                else:
+                    st.write("Fields of study: Not detected")
+
+                required_degrees = edu.get("required_degrees", [])
+                required_fields = edu.get("required_fields", [])
+
+                if required_degrees or required_fields:
+                    st.write("Education requirements:")
+                    if required_degrees:
+                        st.write("Required degree:", ", ".join(required_degrees))
+                    if required_fields:
+                        st.write("Required field:", ", ".join(required_fields))
+                else:
+                    st.write(
+                        "Education requirements: Not specified in job description"
+                    )
+
+                st.caption(
+                    f"Requirement status: {row['education_status']}"
+                )
+
         with st.container(border=True):
             st.markdown("**Evidence from the resume**")
-            lines = evidence_lines(st.session_state.texts.get(rid, ""), row["matched_skills"])
+
+            lines = evidence_lines(
+                st.session_state.texts.get(rid, ""),
+                row["matched_skills"]
+            )
+
             for line in lines:
-                st.markdown(f'<div class="evidence">{html.escape(line)}</div>', unsafe_allow_html=True)
+                st.markdown(
+                    f'<div class="evidence">{html.escape(line)}</div>',
+                    unsafe_allow_html=True
+                )
+
             if not lines:
-                st.markdown('<span class="muted">No matching lines found.</span>', unsafe_allow_html=True)
-            st.markdown("Has: " + (chips(row["matched_skills"], "ok", 10) or "none")
-                        + "<br>Missing: " + (chips(row["missing_skills"], "no", 10) or "nothing important"),
-                        unsafe_allow_html=True)
+                st.markdown(
+                    '<span class="muted">No matching lines found.</span>',
+                    unsafe_allow_html=True
+                )
+
+            st.markdown(
+                "Has: "
+                + (chips(row["matched_skills"], "ok", 10) or "none")
+                + "<br>Missing: "
+                + (chips(row["missing_skills"], "no", 10) or "nothing important"),
+                unsafe_allow_html=True
+            )
+
+            if is_custom:
+                st.markdown("**Soft skills mentioned**")
+                st.markdown(
+                    "Has: "
+                    + (chips(row["matched_soft_skills"], "ok", 10) or "none")
+                    + "<br>Missing: "
+                    + (chips(row["missing_soft_skills"], "no", 10) or "none"),
+                    unsafe_allow_html=True
+                )
+
     shortlist_button(rid, f"detail_short_{rid}")
 
 
 # ------------------------------------------------------------------
 # 10. SHORTLIST PAGE
 # ------------------------------------------------------------------
+
 def screen_shortlist():
     st.title("Your shortlist")
+
     chosen = st.session_state.shortlist
     df = st.session_state.results
-    if not chosen or df is None:
-        st.info("Nobody is shortlisted yet. Open Ranked results and press ☆ Shortlist on the people you like.")
-        return
-    st.markdown(f'<p class="muted">{len(chosen)} candidate(s) chosen by you.</p>', unsafe_allow_html=True)
-    for row in df[df["resume_id"].isin(chosen)].to_dict("records"):
-        with st.container(border=True):
-            a, b, c, d = st.columns([1, 2, 5, 2], vertical_alignment="center")
-            a.markdown(ring(round(row["strong_probability"]), 56), unsafe_allow_html=True)
-            b.markdown(f"**{html.escape(row['resume_id'])}**<br>{label_chip(row['predicted_label'])}", unsafe_allow_html=True)
-            c.markdown(chips(row["matched_skills"], "ok", 6), unsafe_allow_html=True)
-            with d:
-                shortlist_button(row["resume_id"], f"sl_{row['resume_id']}")
-    export = df[df["resume_id"].isin(chosen)][["resume_id", "predicted_label", "strong_probability"]]
-    st.download_button("Download shortlist (CSV)", export.to_csv(index=False).encode("utf-8"),
-                       "smarthire_shortlist.csv", "text/csv")
+    is_custom = st.session_state.get("is_custom", False)
 
+    if not chosen or df is None:
+        st.info(
+            "Nobody is shortlisted yet. Open Ranked results "
+            "and press ☆ Shortlist on the candidates you like."
+        )
+        return
+
+    st.markdown(
+        f'<p class="muted">{len(chosen)} candidate(s) chosen by you.</p>',
+        unsafe_allow_html=True
+    )
+
+    selected_df = df[df["resume_id"].isin(chosen)]
+
+    for row in selected_df.to_dict("records"):
+        with st.container(border=True):
+            a, b, c, d = st.columns(
+                [1, 2, 5, 2],
+                vertical_alignment="center"
+            )
+
+            if is_custom:
+                a.markdown(
+                    ring(round(row["custom_score"]), 56),
+                    unsafe_allow_html=True
+                )
+                b.markdown(
+                    f"**{html.escape(row['resume_id'])}**"
+                    f"<br>{label_chip(row['predicted_label'])} "
+                    f"{row['custom_score']:.2f}% match",
+                    unsafe_allow_html=True
+                )
+            else:
+                a.markdown(
+                    ring(round(row["strong_probability"]), 56),
+                    unsafe_allow_html=True
+                )
+                b.markdown(
+                    f"**{html.escape(row['resume_id'])}**"
+                    f"<br>{label_chip(row['predicted_label'])}",
+                    unsafe_allow_html=True
+                )
+
+            c.markdown(
+                chips(row["matched_skills"], "ok", 6),
+                unsafe_allow_html=True
+            )
+
+            if is_custom:
+                c.markdown(
+                    f'<span class="muted">Experience: '
+                    f'{html.escape(row["experience_status"])}'
+                    f' · Education: '
+                    f'{html.escape(row["education_status"])}</span>',
+                    unsafe_allow_html=True
+                )
+
+            with d:
+                shortlist_button(
+                    row["resume_id"],
+                    f"sl_{row['resume_id']}"
+                )
+
+    if is_custom:
+        export = selected_df[
+            [
+                "resume_id",
+                "predicted_label",
+                "custom_score",
+                "experience_status",
+                "education_status"
+            ]
+        ]
+    else:
+        export = selected_df[
+            [
+                "resume_id",
+                "predicted_label",
+                "strong_probability"
+            ]
+        ]
+
+    st.download_button(
+        "Download shortlist (CSV)",
+        export.to_csv(index=False).encode("utf-8"),
+        "smarthire_shortlist.csv",
+        "text/csv"
+    )
 
 # ------------------------------------------------------------------
 # 11. SHOW THE RIGHT SCREEN
