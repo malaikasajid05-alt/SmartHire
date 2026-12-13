@@ -1,60 +1,27 @@
-import os
+from pathlib import Path
 
 from preprocessing.pdf_extractor import extract_text_from_pdf
-from utils.prediction_service import predict_multiple_resumes
-from utils.prediction_service import prepare_results_display
+from utils.prediction_service import predict_multiple_resumes, prepare_results_display
 
-# Select Backend Developer resume folder
-resume_folder = "data/Resumes/NodeJS_Backend_Developer"
-
-# Select Backend Developer job description
-jd_path = "../data/job_descriptions/JD002_backend_developer.txt"
-
-# Read job description
-with open(jd_path, "r", encoding="utf-8") as file:
-    jd_text = file.read()
-
-# Store resumes
-resumes = []
-
-# Extract all PDF resumes
-for filename in os.listdir(resume_folder):
-
-    if filename.endswith(".pdf"):
-
-        pdf_path = os.path.join(resume_folder, filename)
-
-        resume_text = extract_text_from_pdf(pdf_path)
-
-        resume_id = filename.replace(".pdf", "")
-
-        resumes.append({
-            "resume_id": resume_id,
-            "resume_text": resume_text
-        })
-
-# Generate predictions
-results = predict_multiple_resumes(
-    resumes,
-    "JD002",
-    jd_text
-)
-
-# Display results
-print("\n========== BACKEND DEVELOPER RESULTS ==========\n")
-
-print(results[[
-    "resume_id",
-    "predicted_label",
-    "keyword_match_percentage",
-    "semantic_similarity_percentage"
-]].to_string(index=False))
+ROOT = Path(__file__).resolve().parent.parent
 
 
-# Prepare results for display
-display_results = prepare_results_display(results)
+def test_predict_multiple_resumes():
+    folder = ROOT / "data" / "validated_dataset" / "NodeJS_Backend_Developer"
+    jd_text = (ROOT / "data" / "job_descriptions" / "JD002_backend_developer.txt").read_text(
+        encoding="utf-8"
+    )
+    resumes = [
+        {"resume_id": p.stem, "resume_text": extract_text_from_pdf(str(p))}
+        for p in sorted(folder.glob("*.pdf"))
+    ]
+    assert resumes
 
-# Display complete candidate information
-print("\n========== SMART HIRE CANDIDATE RESULTS ==========\n")
+    results = predict_multiple_resumes(resumes, "JD002", jd_text)
+    assert len(results) == len(resumes)
+    for col in ["resume_id", "predicted_label", "keyword_match_percentage",
+                "semantic_similarity_percentage"]:
+        assert col in results.columns
 
-print(display_results.to_string(index=False))
+    display = prepare_results_display(results)
+    assert len(display) == len(resumes)
