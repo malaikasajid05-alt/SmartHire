@@ -1,12 +1,21 @@
-# Python cache
+# Python
 __pycache__/
 *.py[cod]
+.pytest_cache/
 
-# Virtual environment
+# Virtual environments
 .venv/
+venv/
 
-# IDE
+# Secrets (never commit keys or tokens)
+.env
+*.key
+
+# IDE and OS files
 .idea/
+.vscode/
+.DS_Store
+Thumbs.db
 
-# Temporary files
+# Logs and temporary files
 *.log

@@ -3,6 +3,7 @@ from pathlib import Path
 import pandas as pd
 from sklearn.ensemble import RandomForestClassifier
 from sklearn.metrics import (
+    accuracy_score,
     classification_report,
     confusion_matrix,
     precision_recall_fscore_support,
@@ -15,6 +16,8 @@ from sklearn.model_selection import (
 
 BASE_DIR = Path(__file__).resolve().parent.parent
 DATA_FILE = BASE_DIR / "data" / "combined_features.csv"
+RESULTS_FILE = BASE_DIR / "data" / "evaluation_results.csv"   # rewritten on every run
+SEED = 42
 
 LABELS = ["Strong", "Moderate", "Low"]
 TARGET = "match_label"          # = validated_match_label
@@ -54,13 +57,15 @@ def report(name, y_true, y_pred):
     print(classification_report(y_true, y_pred, labels=LABELS, zero_division=0))
     print("Confusion matrix (rows=true, cols=pred; Strong, Moderate, Low):")
     print(confusion_matrix(y_true, y_pred, labels=LABELS))
-    return {"model": name, "precision": round(p, 3),
+    return {"model": name,
+            "accuracy": round(accuracy_score(y_true, y_pred), 3),
+            "precision": round(p, 3),
             "recall": round(r, 3), "weighted_f1": round(f1, 3)}
 
 
 def new_forest():
     return RandomForestClassifier(
-        n_estimators=100, random_state=42, class_weight="balanced"
+        n_estimators=100, random_state=SEED, class_weight="balanced"
     )
 
 
@@ -74,7 +79,7 @@ def main():
 
     # Same split as random_forest.py so results are comparable
     X_train, X_test, y_train, y_test = train_test_split(
-        X, y, test_size=0.30, random_state=42, stratify=y
+        X, y, test_size=0.30, random_state=SEED, stratify=y
     )
     print("Train rows:", len(X_train), "| Test rows:", len(X_test))
 
@@ -88,11 +93,16 @@ def main():
     rf_pred = rf.predict(X_test)
     results.append(report("Random Forest (combined)", y_test, rf_pred))
 
+    comparison = pd.DataFrame(results)
     print("\n===== COMPARISON (single 70/30 split) =====")
-    print(pd.DataFrame(results).to_string(index=False))
+    print(comparison.to_string(index=False))
+
+    # Always regenerate the results file so it can never go stale
+    comparison.to_csv(RESULTS_FILE, index=False)
+    print("Results written to:", RESULTS_FILE)
 
     # Cross-validation: a steadier estimate than one 9-row test set
-    cv = RepeatedStratifiedKFold(n_splits=3, n_repeats=10, random_state=42)
+    cv = RepeatedStratifiedKFold(n_splits=3, n_repeats=10, random_state=SEED)
     scores = cross_val_score(new_forest(), X, y, cv=cv, scoring="f1_weighted")
     print(f"\nCross-validated weighted F1 (3-fold x 10): "
           f"{scores.mean():.3f} (+/- {scores.std():.3f})")
