@@ -1,10 +1,12 @@
+from pathlib import Path
+
 from preprocessing.pdf_extractor import extract_text_from_pdf
 
-pdf_path = "data/Resumes/Core_Python_Developer/PY_001.pdf"
+ROOT = Path(__file__).resolve().parent.parent
 
-resume_text = extract_text_from_pdf(pdf_path)
 
-print("Resume text extracted successfully!")
-print("\nExtracted Resume Text:\n")
-print(resume_text)
-print("\nTotal characters:", len(resume_text))
+def test_extract_text_from_resume_pdf():
+    pdf = ROOT / "data" / "validated_dataset" / "Core_Python_Developer" / "PY_001.pdf"
+    text = extract_text_from_pdf(str(pdf))
+    assert isinstance(text, str)
+    assert len(text) > 100

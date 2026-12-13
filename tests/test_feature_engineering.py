@@ -1,63 +1,36 @@
-import pandas as pd
+from pathlib import Path
 
-from models.feature_engineering import create_features
+import pandas as pd
+import pytest
 from sklearn.model_selection import train_test_split
 
-# Load keyword matching results
-df = pd.read_csv("../data/keyword_matching_results.csv")
+from models.feature_engineering import create_features
 
-# Generate numerical features and target labels
-X, y = create_features(df)
+ROOT = Path(__file__).resolve().parent.parent
 
-# Display the numerical features
-print("\nNumerical Features:")
-print(X)
 
-# Display target labels
-print("\nTarget Labels:")
-print(y)
+@pytest.fixture(scope="module")
+def df():
+    return pd.read_csv(ROOT / "data" / "keyword_matching_results.csv", encoding="utf-8-sig")
 
-# Display the shape of the feature dataset
-print("\nFeature Dataset Shape:")
-print(X.shape)
 
-print("\nTotal Labels:")
-print(len(y))
+def test_create_features_shape_and_columns(df):
+    X, y = create_features(df)
+    assert len(X) == len(y) == len(df)
+    for col in ["keyword_match_ratio", "matched_keyword_count", "missing_keyword_count",
+                "optional_match_ratio", "optional_applicable",
+                "job_JD001", "job_JD002", "job_JD003"]:
+        assert col in X.columns
 
-# Check feature column names
-print("\nFeature Columns:")
-print(X.columns.tolist())
 
-# Check data types
-print("\nFeature Data Types:")
-print(X.dtypes)
+def test_no_missing_values(df):
+    X, _ = create_features(df)
+    assert X.isnull().sum().sum() == 0
 
-# Check missing values
-print("\nMissing Values:")
-print(X.isnull().sum())
 
-# Check label distribution
-print("\nLabel Distribution:")
-print(y.value_counts())
-
-# Split data into training and testing sets
-X_train, X_test, y_train, y_test = train_test_split(
-    X,
-    y,
-    test_size=0.30,
-    random_state=42,
-    stratify=y
-)
-
-# Display the sizes
-print("\nTraining Data Shape:")
-print(X_train.shape)
-
-print("\nTesting Data Shape:")
-print(X_test.shape)
-
-print("\nTraining Labels:")
-print(y_train.value_counts())
-
-print("\nTesting Labels:")
-print(y_test.value_counts())
+def test_train_test_split(df):
+    X, y = create_features(df)
+    X_train, X_test, _, _ = train_test_split(
+        X, y, test_size=0.30, random_state=42, stratify=y
+    )
+    assert len(X_train) + len(X_test) == len(X)

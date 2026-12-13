@@ -1,46 +1,31 @@
+from pathlib import Path
 
 import pandas as pd
-
+import pytest
 from sklearn.model_selection import train_test_split
 
-
-# Load the final combined dataset
-df = pd.read_csv("../data/combined_features.csv")
+ROOT = Path(__file__).resolve().parent.parent
 
 
-# Separate input features and target labels
-X = df.drop(columns=["resume_id", "match_label"])
-y = df["match_label"]
+@pytest.fixture(scope="module")
+def df():
+    return pd.read_csv(ROOT / "data" / "combined_features.csv", encoding="utf-8-sig")
 
 
-# Split the dataset into training and testing data
-X_train, X_test, y_train, y_test = train_test_split(
-    X,
-    y,
-    test_size=0.30,
-    random_state=42,
-    stratify=y
-)
+def test_columns_present(df):
+    assert {"resume_id", "match_label"} <= set(df.columns)
 
 
-# Display the results
-print("\nFinal Feature Dataset Shape:")
-print(X.shape)
+def test_no_missing_values(df):
+    X = df.drop(columns=["resume_id", "match_label"])
+    assert X.isnull().sum().sum() == 0
 
-print("\nTraining Data Shape:")
-print(X_train.shape)
 
-print("\nTesting Data Shape:")
-print(X_test.shape)
-
-print("\nTraining Labels:")
-print(y_train.value_counts())
-
-print("\nTesting Labels:")
-print(y_test.value_counts())
-
-print("\nFeature Columns:")
-print(X.columns.tolist())
-
-print("\nMissing Values:")
-print(X.isnull().sum())
+def test_stratified_split(df):
+    X = df.drop(columns=["resume_id", "match_label"])
+    y = df["match_label"]
+    X_train, X_test, y_train, y_test = train_test_split(
+        X, y, test_size=0.30, random_state=42, stratify=y
+    )
+    assert len(X_train) + len(X_test) == len(X)
+    assert set(y_train) == set(y_test) == set(y)
