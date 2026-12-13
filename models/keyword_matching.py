@@ -1,10 +1,8 @@
 
 import re
 
-from utils.skills import (
-    extract_skills,
+from src.skills import (
     extract_soft_skills,
-    SKILL_DICTIONARY,
     SOFT_SKILL_DICTIONARY
 )
 

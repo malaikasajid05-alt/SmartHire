@@ -4,7 +4,7 @@ import pandas as pd
 from models.keyword_matching import match_job_requirements
 
 # Step 1: Load all 30 resumes
-df = pd.read_csv("data/ml_ready_dataset.csv")
+df = pd.read_csv("../data/ml_ready_dataset.csv")
 
 # Step 2: Create an empty list to store results
 results = []

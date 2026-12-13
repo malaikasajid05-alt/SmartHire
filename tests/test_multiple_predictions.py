@@ -8,7 +8,7 @@ from utils.prediction_service import prepare_results_display
 resume_folder = "data/Resumes/NodeJS_Backend_Developer"
 
 # Select Backend Developer job description
-jd_path = "data/job_descriptions/JD002_backend_developer.txt"
+jd_path = "../data/job_descriptions/JD002_backend_developer.txt"
 
 # Read job description
 with open(jd_path, "r", encoding="utf-8") as file:

@@ -17,7 +17,7 @@ so it is easy to tune.
 
 import re
 
-from utils.skills import (
+from src.skills import (
     alias_pattern,
     SKILL_DICTIONARY,
     SKILL_IMPLIES,

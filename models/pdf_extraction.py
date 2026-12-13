@@ -5,7 +5,7 @@ from pypdf import PdfReader
 
 # Allow importing clean_resumes.py from the project root
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
-from clean_resumes import clean_resume_text, anonymize_resume
+from scripts.clean_resumes import clean_resume_text, anonymize_resume
 
 BASE_DIR = Path(__file__).resolve().parent.parent
 DATASET_DIR = BASE_DIR / "data" / "validated_dataset"

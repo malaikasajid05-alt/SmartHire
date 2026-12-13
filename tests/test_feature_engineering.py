@@ -4,7 +4,7 @@ from models.feature_engineering import create_features
 from sklearn.model_selection import train_test_split
 
 # Load keyword matching results
-df = pd.read_csv("data/keyword_matching_results.csv")
+df = pd.read_csv("../data/keyword_matching_results.csv")
 
 # Generate numerical features and target labels
 X, y = create_features(df)

@@ -5,7 +5,7 @@ from sklearn.model_selection import train_test_split
 
 
 # Load the final combined dataset
-df = pd.read_csv("data/combined_features.csv")
+df = pd.read_csv("../data/combined_features.csv")
 
 
 # Separate input features and target labels

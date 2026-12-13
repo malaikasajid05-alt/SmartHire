@@ -16,11 +16,8 @@ import pandas as pd
 import streamlit as st
 
 from preprocessing.pdf_extractor import extract_text_from_pdf
-from utils.skills import extract_skills
-from utils.prediction_service import (
-    predict_single_resume,
-    predict_custom_single_resume
-)
+from src.skills import extract_skills
+
 st.set_page_config(page_title="SmartHire", page_icon="💼", layout="wide")
 
 # ------------------------------------------------------------------
