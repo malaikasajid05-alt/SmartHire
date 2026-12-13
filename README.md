@@ -28,6 +28,29 @@ Department of Software Engineering, International Islamic University Islamabad Â
 
 </div>
 <div>
+
+<h2>ðŸ“¸ Screenshots</h2>
+
+<table>
+  <tr>
+    <th align="center">New Screening</th>
+    <th align="center">Ranked Results</th>
+    <th align="center">Shortlist</th>
+  </tr>
+  <tr>
+    <td width="33.33%">
+      <img src="https://github.com/user-attachments/assets/0ac43452-2d50-4708-8a12-c5f5165e28b1" width="100%" alt="New Screening">
+    </td>
+    <td width="33.33%">
+      <img src="https://github.com/user-attachments/assets/73d03c70-df40-4319-b39e-ebce03657129" width="100%" alt="Ranked Results">
+    </td>
+    <td width="33.33%">
+      <img src="https://github.com/user-attachments/assets/f58b1ee5-c97c-4f9a-8938-6e65c91d5148" width="100%" alt="Shortlist">
+    </td>
+  </tr>
+</table>
+
+  
 *Shown for the AI/ML Engineer job. A fourth screen (candidate details) opens from **View details**.*
 
 </div>
