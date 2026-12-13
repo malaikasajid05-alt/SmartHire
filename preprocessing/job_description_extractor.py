@@ -1,6 +1,6 @@
 
 import re
-from utils.skills import extract_skills, extract_soft_skills
+from src.skills import extract_skills, extract_soft_skills
 
 def extract_experience(jd_text):
 

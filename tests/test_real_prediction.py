@@ -6,7 +6,7 @@ from utils.prediction_service import predict_single_resume
 pdf_path = "data/Resumes/Core_Python_Developer/PY_001.pdf"
 
 # Step 2: Job description path
-jd_path = "data/job_descriptions/JD003_core_python_developer.txt"
+jd_path = "../data/job_descriptions/JD003_core_python_developer.txt"
 
 # Step 3: Extract resume text
 resume_text = extract_text_from_pdf(pdf_path)

@@ -4,7 +4,7 @@ from models.keyword_matching import match_job_requirements
 from models.semantic_matching import calculate_similarity
 from models.feature_engineering import create_features, extract_experience_years
 from models.random_forest import load_model, predict_candidates
-from utils.skills import match_skills
+from src.skills import match_skills
 
 def predict_single_resume(resume_text, job_id, jd_text, model_bundle=None):
 
@@ -222,7 +222,7 @@ def predict_custom_single_resume(resume_text, jd_text):
     """
 
     from models.keyword_matching import match_custom_job_requirements
-    from utils.resume_analyzer import evaluate_resume_qualifications
+    from src.resume_analyzer import evaluate_resume_qualifications
 
     if not isinstance(resume_text, str) or not resume_text.strip():
         raise ValueError("Resume text is empty.")
