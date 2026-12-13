@@ -407,6 +407,7 @@ def screen_upload():
 
     # RIGHT CARD: RESUME UPLOAD
     readable, unreadable = [], []
+    invalid_reasons = []
 
     with right, st.container(border=True):
         st.subheader("2 · Resumes (PDF)")
@@ -418,60 +419,96 @@ def screen_upload():
 
         files = st.file_uploader(
             "Drag and drop text-based PDF resumes",
-            type="pdf",
-            accept_multiple_files=True
+            type=["pdf"],
+            accept_multiple_files=True,
+            help="Only PDF files are accepted. DOCX, TXT and image files are not supported."
         )
 
         used = set()
 
-        for f in files:
+        for f in files or []:
             rid = Path(f.name).stem
 
             while rid in used:
                 rid += "_2"
 
             used.add(rid)
+            file_bytes = f.getvalue()
 
-            text = read_pdf_text(f.getvalue())
-
-            if text.strip():
-                readable.append((rid, text))
-            else:
+            if not file_bytes:
                 unreadable.append(rid)
+                invalid_reasons.append(
+                    f"{f.name}: The PDF is empty (0 bytes). Upload a PDF containing resume content."
+                )
+                continue
 
-        st.markdown(
-            "".join(
-                chip(f"✓ {rid} readable", "ok")
-                for rid, _ in readable
-            )
-            + "".join(
-                chip(f"✕ {rid} cannot be read (scan?)", "no")
-                for rid in unreadable
-            ),
-            unsafe_allow_html=True
-        )
+            text = read_pdf_text(file_bytes)
+
+            if not text.strip():
+                unreadable.append(rid)
+                invalid_reasons.append(
+                    f"{f.name}: No readable text was found. The PDF may be blank, scanned as an image, or damaged/corrupted. Upload a text-based PDF."
+                )
+                continue
+
+            # Very short files are usually incomplete and cannot be ranked reliably.
+            if len(text.split()) < 30:
+                unreadable.append(rid)
+                invalid_reasons.append(
+                    f"{f.name}: The resume contains too little readable text (fewer than 30 words). Upload a complete resume."
+                )
+                continue
+
+            readable.append((rid, text))
+
+        if readable:
+            st.success(f"{len(readable)} resume(s) ready for screening.")
+
+        if invalid_reasons:
+            for reason in invalid_reasons:
+                st.warning(reason)
+
+        if not files:
+            st.caption("No resumes uploaded yet. Upload at least one PDF resume.")
 
     # RANKING BUTTON
-    ready = bool(readable) and bool(jd_text.strip())
-
     if st.button(
         f"Rank {len(readable)} candidates  →",
-        type="primary",
-        disabled=not ready
+        type="primary"
     ):
-        run_ranking(job_name, jd_text, readable)
+        validation_errors = []
 
-        st.session_state.skipped += [
-            f"{rid}: could not be read"
-            for rid in unreadable
-        ]
+        if not jd_text or not jd_text.strip():
+            validation_errors.append(
+                "Add a job description before ranking candidates."
+            )
 
-        go("results")
-        st.rerun()
+        if not files:
+            validation_errors.append(
+                "Upload at least one PDF resume before ranking candidates."
+            )
+        elif not readable:
+            validation_errors.append(
+                "No valid resumes are available. Check the file warnings above and upload readable PDF resumes."
+            )
+
+        if validation_errors:
+            for message in validation_errors:
+                st.error(message)
+        else:
+            run_ranking(job_name, jd_text, readable)
+
+            st.session_state.skipped += [
+                f"{rid}: file could not be read or did not contain enough text"
+                for rid in unreadable
+            ]
+
+            go("results")
+            st.rerun()
 
     st.markdown(
-        '<p class="muted">Unreadable files are skipped and listed '
-        'on the results page.</p>',
+        '<p class="muted">Blank, damaged, scanned-without-text, and very short PDFs are skipped. '
+        'Only readable PDF resumes are ranked.</p>',
         unsafe_allow_html=True
     )
 
