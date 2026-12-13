@@ -14,10 +14,6 @@ from preprocessing.job_description_extractor import (
 )
 
 
-# ==========================================
-# JOB 1: DATA ANALYST - JD001
-# ==========================================
-
 DATA_ANALYST_REQUIREMENTS = {
     "Excel": [
         "excel",
@@ -73,10 +69,6 @@ DATA_ANALYST_REQUIREMENTS = {
     ]
 }
 
-
-# ==========================================
-# JOB 2: BACKEND / NODE.JS - JD002
-# ==========================================
 
 BACKEND_REQUIREMENTS = {
     "Node.js": [
@@ -265,10 +257,6 @@ PYTHON_OPTIONAL_REQUIREMENTS = {
 }
 
 
-# ==========================================
-# COMMON MATCHING FUNCTION
-# ==========================================
-
 def match_keywords(resume_text, required_keywords):
 
     if not isinstance(resume_text, str):
@@ -315,11 +303,6 @@ def match_keywords(resume_text, required_keywords):
         "keyword_match_percentage": round(match_percentage, 2)
     }
 
-
-# ==========================================
-# FUNCTION TO MATCH A COMPLETE PREDEFINED JOB
-# ==========================================
-
 def match_job_requirements(resume_text, job_id):
 
     if job_id == "JD001":
@@ -359,10 +342,6 @@ def match_job_requirements(resume_text, job_id):
         raise ValueError("Unknown job ID: " + job_id)
 
 
-# ==========================================
-# FUNCTION TO MATCH A CUSTOM JOB DESCRIPTION
-# ==========================================
-
 def match_custom_job_requirements(resume_text, jd_text):
 
     if not isinstance(resume_text, str):
@@ -370,25 +349,15 @@ def match_custom_job_requirements(resume_text, jd_text):
 
     if not isinstance(jd_text, str) or not jd_text.strip():
         raise ValueError("Job description cannot be empty.")
-
-    # Extract soft skills
     required_soft_skills = extract_soft_skills(jd_text)
-
-    # Extract experience and education requirements
     experience = extract_experience(jd_text)
     education = extract_education(jd_text)
-
-    # Technical skills: read the JD section by section ("or" groups, preferred
-    # vs required, equivalent tools, basic-only skills). See requirement_parser.py
     technical_result = match_weighted_requirements(resume_text, jd_text)
-
-    # Create soft skills requirements dictionary
     soft_requirements = {
         skill: SOFT_SKILL_DICTIONARY[skill]
         for skill in required_soft_skills
     }
 
-    # Compare soft skills
     soft_result = match_keywords(
         resume_text,
         soft_requirements

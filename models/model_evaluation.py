@@ -16,11 +16,11 @@ from sklearn.model_selection import (
 
 BASE_DIR = Path(__file__).resolve().parent.parent
 DATA_FILE = BASE_DIR / "data" / "combined_features.csv"
-RESULTS_FILE = BASE_DIR / "data" / "evaluation_results.csv"   # rewritten on every run
+RESULTS_FILE = BASE_DIR / "data" / "evaluation_results.csv"
 SEED = 42
 
 LABELS = ["Strong", "Moderate", "Low"]
-TARGET = "match_label"          # = validated_match_label
+TARGET = "match_label"
 
 
 def keyword_baseline(X):
@@ -71,13 +71,9 @@ def new_forest():
 
 def main():
     df = pd.read_csv(DATA_FILE)
-
-    # resume_id and the target are never features
     X = df.drop(columns=["resume_id", TARGET])
     y = df[TARGET]
     print("Features used:", X.columns.tolist())
-
-    # Same split as random_forest.py so results are comparable
     X_train, X_test, y_train, y_test = train_test_split(
         X, y, test_size=0.30, random_state=SEED, stratify=y
     )
@@ -96,18 +92,12 @@ def main():
     comparison = pd.DataFrame(results)
     print("\n===== COMPARISON (single 70/30 split) =====")
     print(comparison.to_string(index=False))
-
-    # Always regenerate the results file so it can never go stale
     comparison.to_csv(RESULTS_FILE, index=False)
     print("Results written to:", RESULTS_FILE)
-
-    # Cross-validation: a steadier estimate than one 9-row test set
     cv = RepeatedStratifiedKFold(n_splits=3, n_repeats=10, random_state=SEED)
     scores = cross_val_score(new_forest(), X, y, cv=cv, scoring="f1_weighted")
     print(f"\nCross-validated weighted F1 (3-fold x 10): "
           f"{scores.mean():.3f} (+/- {scores.std():.3f})")
-
-    # Review wrong predictions
     wrong = pd.DataFrame({
         "resume_id": df.loc[X_test.index, "resume_id"],
         "true": y_test,

@@ -1,4 +1,3 @@
-
 import re
 
 from preprocessing.job_description_extractor import (
@@ -89,6 +88,7 @@ def analyze_resume(resume_text):
         "experience_years": experience_years
     }
 
+
 def evaluate_resume_qualifications(resume_text, jd_text):
     """
     Compare a resume's education and experience
@@ -142,8 +142,6 @@ def evaluate_resume_qualifications(resume_text, jd_text):
 
     else:
         experience_status = "Does Not Meet Requirement"
-
-    # Evaluate education
     education_type = jd_education["education_type"]
     required_degrees = jd_education["degree_levels"]
     required_fields = jd_education["fields_of_study"]
@@ -174,11 +172,11 @@ def evaluate_resume_qualifications(resume_text, jd_text):
             degree_met = candidate_rank >= required_rank
 
         field_met = (
-            not required_fields
-            or any(
-                field in candidate_fields
-                for field in required_fields
-            )
+                not required_fields
+                or any(
+            field in candidate_fields
+            for field in required_fields
+        )
         )
 
         if degree_met and field_met:

@@ -60,7 +60,6 @@ def create_features(df):
         dtype=int
     )
 
-    # Always create all three job columns
     job_columns = [
         "job_JD001",
         "job_JD002",
@@ -77,7 +76,6 @@ def create_features(df):
         axis=1
     )
 
-    # Get labels only when they exist
     if "match_label" in df.columns:
         labels = df["match_label"]
     else:

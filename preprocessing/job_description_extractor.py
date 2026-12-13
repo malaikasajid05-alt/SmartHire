@@ -12,8 +12,6 @@ def extract_experience(jd_text):
         }
 
     text = jd_text.lower()
-
-    # Check whether experience is explicitly not required
     no_experience_patterns = [
         r'no experience required',
         r'no prior experience required',
@@ -29,8 +27,6 @@ def extract_experience(jd_text):
                 "maximum_years": None,
                 "experience_type": "not_required"
             }
-
-    # Check whether experience is preferred
     preferred_pattern = (
         r'(\d+(?:\.\d+)?)\s*\+?\s*years?'
         r'(?:\s+of)?\s+(?:relevant\s+)?experience'
@@ -45,8 +41,6 @@ def extract_experience(jd_text):
             "maximum_years": None,
             "experience_type": "preferred"
         }
-
-    # Find experience ranges, such as 2-3 years
     range_pattern = (
         r'(\d+(?:\.\d+)?)\s*[-–]\s*'
         r'(\d+(?:\.\d+)?)\s*years?'
@@ -61,7 +55,6 @@ def extract_experience(jd_text):
             "experience_type": "required"
         }
 
-    # Find minimum experience, such as at least 2 years
     minimum_pattern = (
         r'(?:at least|minimum of|min\.?)\s*'
         r'(\d+(?:\.\d+)?)\s*years?'
@@ -75,8 +68,6 @@ def extract_experience(jd_text):
             "maximum_years": None,
             "experience_type": "required"
         }
-
-    # Find general experience, such as 3 years or 5+ years
     general_pattern = (
         r'(\d+(?:\.\d+)?)\s*\+?\s*years?'
         r'(?:\s+of)?\s+(?:professional\s+|relevant\s+)?experience'
@@ -96,9 +87,6 @@ def extract_experience(jd_text):
         "maximum_years": None,
         "experience_type": "not_specified"
     }
-
-
-# Common educational qualification levels
 EDUCATION_LEVELS = {
     "PhD": ["phd", "ph.d", "doctorate", "doctoral degree"],
     "MPhil": ["mphil", "m.phil"],
@@ -117,8 +105,6 @@ EDUCATION_LEVELS = {
     "Matriculation": ["matriculation", "matric"]
 }
 
-
-# Common fields of study
 FIELDS_OF_STUDY = {
     "Computer Science": [
         "computer science", "cs"
@@ -188,8 +174,6 @@ def extract_education(jd_text):
 
     degree_levels = find_matches(jd_text, EDUCATION_LEVELS)
     fields = find_matches(jd_text, FIELDS_OF_STUDY)
-
-    # Find the sentences that mention education
     sentences = re.split(r'[.!?\n]', jd_text)
 
     education_sentences = [

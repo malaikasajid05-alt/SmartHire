@@ -235,7 +235,6 @@ SKILL_DICTIONARY = {
 
 }
 
-
 # A skill that proves another skill ("Next.js" is built on React)
 SKILL_IMPLIES = {
     "Scrum": ["Agile"],
@@ -302,7 +301,6 @@ SKILL_EQUIVALENTS = {
     "CSS": ["SASS"],
 }
 
-
 # Soft skills and their alternative names
 SOFT_SKILL_DICTIONARY = {
     "Communication": [
@@ -311,16 +309,16 @@ SOFT_SKILL_DICTIONARY = {
         "written communication"
     ],
     "Teamwork": [
-    "teamwork",
-    "team player",
-    "collaboration",
-    "collaborative",
-    "collaborate",
-    "collaborated",
-    "collaborating",
-    "working closely",
-    "cross-functional collaboration"
-     ],
+        "teamwork",
+        "team player",
+        "collaboration",
+        "collaborative",
+        "collaborate",
+        "collaborated",
+        "collaborating",
+        "working closely",
+        "cross-functional collaboration"
+    ],
     "Leadership": [
         "leadership",
         "team leadership"
@@ -375,7 +373,6 @@ SOFT_SKILL_DICTIONARY = {
 
 
 def extract_soft_skills(text):
-
     if not isinstance(text, str) or not text.strip():
         return []
 
@@ -394,6 +391,7 @@ def extract_soft_skills(text):
 
     return found_skills
 
+
 def extract_skills(text):
     """
     Identify skills mentioned in the given text.
@@ -411,7 +409,6 @@ def extract_skills(text):
         for alias in aliases:
 
             if re.search(alias_pattern(alias), text):
-
                 found_skills.append(skill)
                 break
 
@@ -443,8 +440,8 @@ def match_skills(jd_text, resume_text):
     if required_skills:
 
         skill_percentage = (
-            len(matched_skills) / len(required_skills)
-        ) * 100
+                                   len(matched_skills) / len(required_skills)
+                           ) * 100
 
     else:
         skill_percentage = 0.0

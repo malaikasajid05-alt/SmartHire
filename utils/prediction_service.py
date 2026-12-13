@@ -148,8 +148,6 @@ def prepare_results_display(results_df):
     """
     Prepare candidate prediction results for display.
     """
-
-    # Step 1: Select the columns we want to display
     display_columns = [
         "resume_id",
         "predicted_label",
@@ -161,11 +159,7 @@ def prepare_results_display(results_df):
         "matched_keywords",
         "missing_keywords"
     ]
-
-    # Step 2: Create a copy with only the selected columns
     display_df = results_df[display_columns].copy()
-
-    # Step 3: Rename columns to make them user-friendly
     display_df = display_df.rename(columns={
         "resume_id": "Candidate ID",
         "predicted_label": "Prediction",
@@ -177,8 +171,6 @@ def prepare_results_display(results_df):
         "matched_keywords": "Matched Requirements",
         "missing_keywords": "Missing Requirements"
     })
-
-    # Step 4: Return the prepared results
     return display_df
 
 

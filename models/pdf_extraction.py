@@ -3,19 +3,13 @@ import sys
 import pandas as pd
 from pypdf import PdfReader
 
-# Allow importing clean_resumes.py from the project root
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 from scripts.clean_resumes import clean_resume_text, anonymize_resume
 
 BASE_DIR = Path(__file__).resolve().parent.parent
 DATASET_DIR = BASE_DIR / "data" / "validated_dataset"
-
-# FIX 3: write where eda.py / test_dataset.py / model_integration.py read
 OUTPUT_FILE = BASE_DIR / "data" / "ml_ready_dataset.csv"
-
-# FIX 2: keyword_matching.py expects JD001/JD002/JD003
 JOB_ID_MAP = {"DA": "JD001", "ND": "JD002", "PY": "JD003"}
-
 CATEGORIES = ["Data_Analyst", "NodeJS_Backend_Developer", "Core_Python_Developer"]
 
 
@@ -48,8 +42,6 @@ def prepare_dataset():
             resume_text = extract_pdf_text(pdf_path)
             if not resume_text:
                 raise ValueError(f"No text extracted from: {pdf_filename}")
-
-            # FIX 1: remove emails, phones, locations and candidate names
             cleaned = clean_resume_text(resume_text)
             anonymized = anonymize_resume(
                 {"cleaned_text": cleaned, "resume_id": resume_id}

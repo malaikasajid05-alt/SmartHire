@@ -2,8 +2,6 @@
 from sentence_transformers import SentenceTransformer
 from sklearn.metrics.pairwise import cosine_similarity
 
-
-# Load the pretrained model
 MODEL_NAME = "all-MiniLM-L6-v2"
 
 model = SentenceTransformer(MODEL_NAME)
@@ -27,12 +25,9 @@ def calculate_similarity(jd_text, resume_text):
     Calculate semantic similarity between a job description
     and a resume using cosine similarity.
     """
-
-    # Generate embeddings
     jd_embedding = generate_embedding(jd_text)
     resume_embedding = generate_embedding(resume_text)
 
-    # Calculate cosine similarity
     similarity = cosine_similarity(
         [jd_embedding],
         [resume_embedding]

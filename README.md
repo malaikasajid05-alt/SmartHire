@@ -27,15 +27,7 @@ Department of Software Engineering, International Islamic University Islamabad Â
 ---
 
 </div>
-
-## ðŸ“¸ &nbsp; Screenshots
-
-<div align="center">
-
-| New screening | Ranked results | Shortlist |
-|:-------------:|:--------------:|:---------:|
-| ![New screening](docs/screenshots/1_new_screening.png) | ![Ranked results](docs/screenshots/2_ranked_results.png) | ![Shortlist](docs/screenshots/3_shortlist.png) |
-
+<div>
 *Shown for the AI/ML Engineer job. A fourth screen (candidate details) opens from **View details**.*
 
 </div>
@@ -296,7 +288,7 @@ Claude (Anthropic, Claude Sonnet 5.5) was used for: debugging help, code clean-u
 |:------:|:--:|:---------:|
 | Malaika Sajid | 4634-FOC/BSSE/F23-C | Modelling, Application |
 | Laiba Tanveer | 4655-FOC/BSSE/F23-C | Evaluation, Application |
-| Muqadas Fatima | 4675-FOC/BSSE/F23-C | Data, Preprocessing |
+| Muqadas Fatima | 4675-FOC/BSSE/F23-C | Data, Pipeline Testing |
 
 *BS Software Engineering, Batch F23, Section C*
 

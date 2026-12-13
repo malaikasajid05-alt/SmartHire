@@ -26,33 +26,22 @@ from src.skills import (
     GENERIC_SKILLS,
 )
 
-# ------------------------------------------------------------------
-# Scoring constants (tune here)
-# ------------------------------------------------------------------
-REQUIRED_WEIGHT = 1.0      # a normal required skill
-PREFERRED_WEIGHT = 0.5     # a "nice to have" skill counts half as much
-CORE_MULTIPLIER = 2.0      # the skill in the job title counts double
-EQUIVALENT_CREDIT = 0.75   # e.g. JD wants Cypress, resume has Playwright
-LIMITED_CREDIT = 0.3       # skill is only "basic" / "learning" in the resume
-PROCESS_MULTIPLIER = 0.4   # Agile/Scrum/Jira are ways of working, not core tech
+REQUIRED_WEIGHT = 1.0
+PREFERRED_WEIGHT = 0.5
+CORE_MULTIPLIER = 2.0
+EQUIVALENT_CREDIT = 0.75
+LIMITED_CREDIT = 0.3
+PROCESS_MULTIPLIER = 0.4
 
-# A job with many listed technologies cannot expect every candidate to know all
-# of them. The share of requirements a strong candidate is expected to cover
-# shrinks as the list grows: 6 items -> ~95%, 12 -> ~77%, 20+ -> 55%.
 TARGET_BASE = 1.13
 TARGET_PER_ITEM = 0.03
 TARGET_FLOOR = 0.55
 TARGET_CEILING = 0.95
 
 PROCESS_SKILLS = {"Agile", "Scrum", "Jira", "Confluence"}
-# Only used as proof on a resume (e.g. "event-driven" backs up Microservices).
-# Never required just because the job description mentions it.
+
 EVIDENCE_ONLY_SKILLS = {"Event-Driven Architecture", "SOAP Web Services", "SVN"}
 
-
-# ------------------------------------------------------------------
-# 1. Reading the job description section by section
-# ------------------------------------------------------------------
 IGNORE_HEADERS = (
     "about the company", "about us", "company description", "who we are",
     "what we offer", "we offer", "benefits", "perks", "why join",
@@ -105,10 +94,6 @@ def split_sections(jd_text):
         result.append((section, line))
     return result
 
-
-# ------------------------------------------------------------------
-# 2. Finding skills (with their position in the text)
-# ------------------------------------------------------------------
 _ALIAS_PATTERNS = {
     skill: [
         re.compile(alias_pattern(alias), re.IGNORECASE)
@@ -152,10 +137,6 @@ def _skills_in(text):
             ordered.append(skill)
     return ordered
 
-
-# ------------------------------------------------------------------
-# 3. "X or Y" groups
-# ------------------------------------------------------------------
 _CONNECTOR = re.compile(r"\s*(?:,\s*or|,|/|\bor\b)\s*", re.IGNORECASE)
 _OR_SIMILAR = re.compile(
     r"\s*,?\s*or\s+(?:a\s+|an\s+)?(?:similar|equivalent|comparable)",
@@ -189,10 +170,7 @@ def _find_or_groups(line, spans):
         if _OR_SIMILAR.match(line[chain[-1][1]:]):
             has_or = True
 
-        # "A, B or C" is ambiguous. If the last item is a known kind of tool,
-        # leading items of a DIFFERENT known kind are separate requirements
-        # ("Git, Maven or Gradle"); otherwise everything is an alternative
-        # ("Power BI, Tableau, Looker Studio or Python").
+
         if len(chain) >= 3:
             last_family = SKILL_FAMILIES.get(chain[-1][2])
             if last_family:
@@ -212,10 +190,6 @@ def _find_or_groups(line, spans):
         i = j if j > i + 1 else i + 1
     return groups
 
-
-# ------------------------------------------------------------------
-# 4. Turning a job description into a list of requirements
-# ------------------------------------------------------------------
 _DEGREE_CLAUSE = re.compile(
     r"\b(?:degree|bachelor'?s?|master'?s?|b\.?\s?sc?\.?|m\.?\s?sc?\.?|bs|ms|"
     r"graduate|graduation|diploma)\b[^\n]*?\b(?:in|of)\b[^.\n]*",
@@ -247,11 +221,11 @@ def _collect(lines):
             if skill not in grouped and skill not in singles:
                 singles.append(skill)
 
-    # A skill that is part of an "or" group somewhere is not also a must-have
+
     in_group = {s for g in groups for s in g}
     singles = [s for s in singles if s not in in_group]
 
-    # A generic term is covered by its specific form ("Redux" by "Redux Toolkit")
+
     present = set(singles) | in_group
     singles = [
         s for s in singles
@@ -259,7 +233,6 @@ def _collect(lines):
                 and any(child in present for child in GENERIC_SKILLS[s]))
     ]
     return singles, groups
-
 
 _YEARS_WITH_SKILL = re.compile(
     r"\d+\s*\+?\s*years?[^.\n]{0,40}?experience[^.\n]{0,20}?"
@@ -290,7 +263,7 @@ def parse_jd_requirements(jd_text):
     req_singles, req_groups = _collect(required_lines)
     pref_singles, pref_groups = _collect(preferred_lines)
 
-    # Something listed as required AND preferred is simply required
+
     req_all = set(req_singles) | {s for g in req_groups for s in g}
     pref_singles = [s for s in pref_singles if s not in req_all]
     pref_groups = [g for g in pref_groups if not (set(g) & req_all)]
@@ -325,10 +298,6 @@ def parse_jd_requirements(jd_text):
 
     return items
 
-
-# ------------------------------------------------------------------
-# 5. How deep is the candidate's skill? ("React (basic)" is not React expert)
-# ------------------------------------------------------------------
 _WEAK_IN_BRACKETS = re.compile(
     r"\s*\([^)]*\b(?:basic|beginner|familiar|learning|exposure|limited)\b",
     re.IGNORECASE,
@@ -341,7 +310,7 @@ _WEAK_SENTENCE = re.compile(
     r"eager to|keen to|interested in|aiming to|hope to|plan to|want to learn)\b",
     re.IGNORECASE,
 )
-# A skills line headed "Learning: Docker, Kafka" -> every skill on it is basic
+
 _LEARNING_LINE = re.compile(
     r"^\W*(?:currently\s+)?(?:learning|exploring|studying|in progress|"
     r"familiar with|exposure to|basic knowledge of)\s*:",
@@ -364,7 +333,7 @@ def skill_depth(resume_text, skill):
         bracket_weak = any(
             _WEAK_IN_BRACKETS.match(sentence[sp[1]:]) for sp in mine
         )
-        # Sentence-level wording only counts for sentences, not skill lists
+
         distinct = {sp[2] for sp in spans}
         sentence_weak = len(distinct) < 3 and bool(_WEAK_SENTENCE.search(sentence))
         learning_line = bool(_LEARNING_LINE.match(sentence))
@@ -377,12 +346,9 @@ def skill_depth(resume_text, skill):
     return "limited" if weak / mentions >= 0.5 else "strong"
 
 
-# ------------------------------------------------------------------
-# 6. Scoring a resume against the requirements
-# ------------------------------------------------------------------
 def _resume_skill_set(resume_text):
     skills = set(_skills_in(resume_text))
-    # follow chains: Next.js -> React -> JavaScript
+
     changed = True
     while changed:
         changed = False
@@ -416,17 +382,17 @@ def match_weighted_requirements(resume_text, jd_text):
     for item in items:
         credit, found, how = 0.0, None, None
 
-        # 1. exact skill (or one option of an "or" group)
+
         for option in item["options"]:
             if option in resume_skills:
                 depth = skill_depth(resume_text, option)
-                # skills that are only implied (e.g. React from Next.js) are fine
+
                 option_credit = LIMITED_CREDIT if depth == "limited" else 1.0
                 if option_credit > credit:
                     credit, found = option_credit, option
                     how = "limited" if depth == "limited" else "exact"
 
-        # 2. equivalent tool (Playwright for Cypress, ...)
+
         if credit < 1.0:
             for option in item["options"]:
                 for alt in SKILL_EQUIVALENTS.get(option, []):

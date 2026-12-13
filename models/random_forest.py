@@ -12,21 +12,10 @@ from sklearn.metrics import (
     confusion_matrix
 )
 
-
-# Find the main project folder
 BASE_DIR = Path(__file__).resolve().parent.parent
-
-# Input dataset
 DATA_FILE = BASE_DIR / "data" / "combined_features.csv"
-
-# Model save location
 MODEL_FILE = BASE_DIR / "artifacts" / "random_forest_model.joblib"
-
-
-# Target labels
 TARGET_COLUMN = "match_label"
-
-# Columns that are not input features
 NON_FEATURE_COLUMNS = ["resume_id", TARGET_COLUMN]
 
 
@@ -45,11 +34,7 @@ def train_random_forest(df):
     """
     Train and evaluate a Random Forest classifier.
     """
-
-    # Prepare input features and target labels
     X, y = prepare_features(df)
-
-    # Split data into training and testing sets
     X_train, X_test, y_train, y_test = train_test_split(
         X,
         y,
@@ -57,21 +42,13 @@ def train_random_forest(df):
         random_state=42,
         stratify=y
     )
-
-    # Create the Random Forest model
     model = RandomForestClassifier(
         n_estimators=100,
         random_state=42,
         class_weight="balanced"
     )
-
-    # Train the model
     model.fit(X_train, y_train)
-
-    # Predict labels for the test data
     y_pred = model.predict(X_test)
-
-    # Evaluate the model
     print("\n========== MODEL EVALUATION ==========")
 
     print("\nAccuracy:")
@@ -95,8 +72,6 @@ def train_random_forest(df):
             labels=["Strong", "Moderate", "Low"]
         )
     )
-
-    # Train the final model using all available labelled data
     final_model = RandomForestClassifier(
         n_estimators=100,
         random_state=42,
@@ -104,8 +79,6 @@ def train_random_forest(df):
     )
 
     final_model.fit(X, y)
-
-    # Store the model and its required feature columns
     model_bundle = {
         "model": final_model,
         "feature_columns": X.columns.tolist()
@@ -151,15 +124,11 @@ def predict_candidates(candidate_features, model_bundle=None):
     """
     Predict Strong, Moderate or Low for candidate feature data.
     """
-
-    # Load the saved model if one was not provided
     if model_bundle is None:
         model_bundle = load_model()
 
     model = model_bundle["model"]
     feature_columns = model_bundle["feature_columns"]
-
-    # Check that all required features are present
     missing_columns = [
         column for column in feature_columns
         if column not in candidate_features.columns
@@ -169,19 +138,11 @@ def predict_candidates(candidate_features, model_bundle=None):
         raise ValueError(
             f"Missing required features: {missing_columns}"
         )
-
-    # Arrange features in the same order used during training
     X_new = candidate_features[feature_columns]
-
-    # Generate predictions
     predictions = model.predict(X_new)
-
-    # Prepare prediction results
     results = pd.DataFrame({
         "predicted_label": predictions
     })
-
-    # Include resume IDs if they are available
     if "resume_id" in candidate_features.columns:
         results.insert(
             0,
