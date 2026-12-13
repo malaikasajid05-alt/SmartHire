@@ -1,6 +1,18 @@
 
 import re
 
+from src.skills import (
+    extract_soft_skills,
+    SOFT_SKILL_DICTIONARY
+)
+
+from utils.requirement_parser import match_weighted_requirements
+
+from preprocessing.job_description_extractor import (
+    extract_experience,
+    extract_education
+)
+
 
 # ==========================================
 # JOB 1: DATA ANALYST - JD001
@@ -103,10 +115,10 @@ BACKEND_REQUIREMENTS = {
     ],
 
     "JavaScript programming concepts": [
-    "functional programming",
-    "object oriented programming",
-    "object-oriented programming",
-    "oop"
+        "functional programming",
+        "object oriented programming",
+        "object-oriented programming",
+        "oop"
     ],
 
     "EmberJS or ReactJS": [
@@ -243,6 +255,7 @@ PYTHON_OPTIONAL_REQUIREMENTS = {
     "Basic deployment": ["deployment"],
     "Docker": ["docker"],
     "Unit testing": ["pytest", "py.test", "unittest"],
+
     "Multithreading and asynchronous programming": [
         "multithreading",
         "multi threading",
@@ -257,6 +270,9 @@ PYTHON_OPTIONAL_REQUIREMENTS = {
 # ==========================================
 
 def match_keywords(resume_text, required_keywords):
+
+    if not isinstance(resume_text, str):
+        resume_text = ""
 
     matched_keywords = []
     missing_keywords = []
@@ -301,7 +317,7 @@ def match_keywords(resume_text, required_keywords):
 
 
 # ==========================================
-# FUNCTION TO MATCH A COMPLETE JOB
+# FUNCTION TO MATCH A COMPLETE PREDEFINED JOB
 # ==========================================
 
 def match_job_requirements(resume_text, job_id):
@@ -341,3 +357,46 @@ def match_job_requirements(resume_text, job_id):
 
     else:
         raise ValueError("Unknown job ID: " + job_id)
+
+
+# ==========================================
+# FUNCTION TO MATCH A CUSTOM JOB DESCRIPTION
+# ==========================================
+
+def match_custom_job_requirements(resume_text, jd_text):
+
+    if not isinstance(resume_text, str):
+        resume_text = ""
+
+    if not isinstance(jd_text, str) or not jd_text.strip():
+        raise ValueError("Job description cannot be empty.")
+
+    # Extract soft skills
+    required_soft_skills = extract_soft_skills(jd_text)
+
+    # Extract experience and education requirements
+    experience = extract_experience(jd_text)
+    education = extract_education(jd_text)
+
+    # Technical skills: read the JD section by section ("or" groups, preferred
+    # vs required, equivalent tools, basic-only skills). See requirement_parser.py
+    technical_result = match_weighted_requirements(resume_text, jd_text)
+
+    # Create soft skills requirements dictionary
+    soft_requirements = {
+        skill: SOFT_SKILL_DICTIONARY[skill]
+        for skill in required_soft_skills
+    }
+
+    # Compare soft skills
+    soft_result = match_keywords(
+        resume_text,
+        soft_requirements
+    )
+
+    return {
+        "technical_skills": technical_result,
+        "soft_skills": soft_result,
+        "experience": experience,
+        "education": education
+    }
